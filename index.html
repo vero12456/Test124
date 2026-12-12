@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Trắc Nghiệm GDQP-AN Học Phần 1 (226 Câu)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1b365d;
+      --primary-light: #2b548f;
+      --primary-soft: #e8eef7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --warn-border: #fcd34d;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #2a3958;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --primary-soft: #1e2f4d;
+      --success: #4ade80;
+      --success-bg: #113222;
+      --success-border: #166534;
+      --danger: #f87171;
+      --danger-bg: #3b151a;
+      --danger-border: #991b1b;
+      --warn: #fbbf24;
+      --warn-bg: #3a2a10;
+      --warn-border: #92400e;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+    button, select, input {
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    [data-theme="dark"] .topbar {
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .brand small {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(0.97); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-light); filter: none; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-color: rgba(255,255,255,0.24);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.24); filter: none; }
+    .btn-sm { padding: 5px 10px; font-size: 13px; border-radius: 6px; }
+
+    .container {
+      max-width: 1220px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+    .stat-box.danger .stat-val { color: var(--danger); }
+    .stat-box.warn .stat-val { color: var(--warn); }
+    .stat-box.success .stat-val { color: var(--success); }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.15s;
+    }
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .topic-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .topic-item:hover { border-color: var(--primary); }
+    .topic-item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .field select, .field input[type="number"], .field input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .check-row label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .timer-pill.low { background: var(--danger-bg); color: var(--danger); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .q-topic-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: var(--text);
+      user-select: text;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.45;
+      transition: all 0.14s;
+      user-select: text;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--primary);
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .opt-btn.correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    .note-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Navigator sidebar */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-dot {
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-dot.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+    .nav-dot.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .nav-dot.correct { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .nav-dot.wrong { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .nav-dot.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    /* Bank / Search view */
+    .bank-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .bank-opts {
+      margin: 8px 0 0;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+    }
+    @media (max-width: 700px) {
+      .bank-opts { grid-template-columns: 1fr; }
+    }
+    .bank-opt {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-size: 14px;
+    }
+    .bank-opt.is-ans {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Result summary */
+    .score-circle {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .score-circle strong { font-size: 32px; color: var(--primary); line-height: 1; }
+    .score-circle span { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); font-size: 13.5px; }
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="goHome()">
+      <span>🛡️</span>
+      <div>
+        Trắc Nghiệm GDQP-AN – Học Phần 1
+        <small>Trọn bộ 2 phần • 226 câu hỏi (Offline &amp; Có thể sao chép)</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost btn-sm" onclick="copyWholeWebCode()" title="Sao chép toàn bộ mã HTML của trang web này">📋 Copy mã Web</button>
+      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" id="themeBtn">🌙 Tối</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="viewHome">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Tổng ngân hàng</div>
+          <div class="stat-val" id="statTotal">226</div>
+        </div>
+        <div class="stat-box success">
+          <div class="stat-label">Đã trả lời đúng</div>
+          <div class="stat-val" id="statMastered">0</div>
+        </div>
+        <div class="stat-box danger">
+          <div class="stat-label">Câu làm sai cần ôn</div>
+          <div class="stat-val" id="statWrong">0</div>
+        </div>
+        <div class="stat-box warn">
+          <div class="stat-label">Câu đã đánh dấu ★</div>
+          <div class="stat-val" id="statFlagged">0</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="setup" onclick="switchHomeTab('setup')">🎯 Luyện thi &amp; Làm bài</button>
+        <button class="tab" data-tab="bank" onclick="switchHomeTab('bank')">📚 Tra cứu &amp; Sao chép câu hỏi</button>
+        <button class="tab" data-tab="export" onclick="switchHomeTab('export')">📋 Sao chép mã nguồn / Đề</button>
+      </div>
+
+      <!-- TAB 1: QUIZ SETUP -->
+      <div id="tabSetup">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+              <h2 style="margin:0; font-size:18px;">1. Chọn phạm vi câu hỏi</h2>
+              <div class="muted">Đã chọn: <strong id="selectedCountLabel">226</strong> câu hỏi</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="selectPreset('all')">Chọn tất cả (226)</button>
+              <button class="btn btn-sm" onclick="selectPreset('part1')">Chỉ Phần 1 (122)</button>
+              <button class="btn btn-sm" onclick="selectPreset('part2')">Chỉ Phần 2 (104)</button>
+              <button class="btn btn-sm" onclick="selectPreset('none')">Bỏ chọn</button>
+            </div>
+          </div>
+          <div class="grid-2" id="topicSelectorGrid"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 6px; font-size:18px;">2. Cài đặt chế độ làm bài</h2>
+          <div class="config-grid">
+            <div class="field">
+              <label for="modeSelect">Chế độ</label>
+              <select id="modeSelect">
+                <option value="practice">📖 Ôn tập (chọn xong hiện đáp án đúng/sai ngay)</option>
+                <option value="exam">⏱️ Thi thử (nộp bài mới chấm điểm &amp; xem đáp án)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="countSelect">Số lượng câu làm</label>
+              <select id="countSelect">
+                <option value="all">Toàn bộ câu trong phạm vi đã chọn</option>
+                <option value="20">Ngẫu nhiên 20 câu</option>
+                <option value="30">Ngẫu nhiên 30 câu</option>
+                <option value="40">Ngẫu nhiên 40 câu</option>
+                <option value="50">Ngẫu nhiên 50 câu</option>
+                <option value="60">Ngẫu nhiên 60 câu</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="timeSelect">Thời gian (chế độ Thi thử)</label>
+              <select id="timeSelect">
+                <option value="0">Không giới hạn thời gian</option>
+                <option value="15">15 phút</option>
+                <option value="30">30 phút</option>
+                <option value="45" selected>45 phút</option>
+                <option value="60">60 phút</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label><input type="checkbox" id="chkShuffleQ" checked /> Trộn thứ tự câu hỏi</label>
+            <label><input type="checkbox" id="chkShuffleOpt" checked /> Trộn đáp án A/B/C/D (tự động giữ nguyên các câu có "Cả A và B / Cả 3 đáp án trên")</label>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-primary" style="padding:11px 22px; font-size:15px;" onclick="startQuizFromSelection()">🚀 Bắt đầu làm bài</button>
+            <button class="btn" onclick="startSpecialQuiz('wrong')" id="btnRetryWrong">🔁 Ôn lại câu làm sai (0)</button>
+            <button class="btn" onclick="startSpecialQuiz('flagged')" id="btnRetryFlagged">★ Ôn câu đã đánh dấu (0)</button>
+            <button class="btn btn-sm" style="margin-left:auto;" onclick="resetProgress()">🗑️ Xóa lịch sử học</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BANK & SEARCH -->
+      <div id="tabBank" class="hidden">
+        <div class="card">
+          <div class="config-grid" style="margin-top:0;">
+            <div class="field">
+              <label for="bankSearch">Tìm kiếm câu hỏi / đáp án</label>
+              <input type="text" id="bankSearch" placeholder="Nhập từ khóa (vd: Bạch Đằng, 12 hải lý, Mác - Lênin...)" oninput="renderBank()" />
+            </div>
+            <div class="field">
+              <label for="bankFilterPart">Lọc theo phần / chuyên đề</label>
+              <select id="bankFilterPart" onchange="renderBank()"></select>
+            </div>
+            <div class="field">
+              <label>Hiển thị đáp án</label>
+              <div style="display:flex; gap:8px; padding-top:4px; flex-wrap:wrap;">
+                <button class="btn btn-sm" id="btnToggleBankAns" onclick="toggleBankAnswers()">👁️ Đang hiện đáp án</button>
+                <button class="btn btn-sm" onclick="copyFilteredBank()">📋 Copy kết quả đang lọc</button>
+              </div>
+            </div>
+          </div>
+          <div class="muted" id="bankCountInfo"></div>
+        </div>
+        <div id="bankList"></div>
+      </div>
+
+      <!-- TAB 3: EXPORT & COPY -->
+      <div id="tabExport" class="hidden">
+        <div class="card">
+          <h2 style="margin:0 0 8px; font-size:18px;">Sao chép Web &amp; Bộ câu hỏi</h2>
+          <p class="muted" style="margin-top:0;">
+            Trang web này được đóng gói hoàn toàn trong <strong>1 file HTML duy nhất</strong>, chạy không cần Internet. Bạn có thể sao chép toàn bộ mã nguồn để dán vào Notepad lưu thành <code>.html</code>, đưa lên GitHub Pages / Netlify, hoặc sao chép văn bản câu hỏi để gửi nhóm học.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn btn-primary" onclick="copyWholeWebCode()">📋 Sao chép toàn bộ mã HTML trang web</button>
+            <button class="btn" onclick="downloadSelfHtml()">💾 Tải xuống file .html</button>
+            <button class="btn" onclick="copyAllText('withAns')">📝 Copy toàn bộ 226 câu (kèm đáp án)</button>
+            <button class="btn" onclick="copyAllText('noAns')">📄 Copy toàn bộ 226 câu (chỉ đề, ẩn đáp án)</button>
+            <button class="btn" onclick="copyJsonData()">🧩 Copy dữ liệu JSON (226 câu)</button>
+          </div>
+          <textarea id="exportPreview" readonly rows="10" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:Consolas, monospace; font-size:12.5px;" placeholder="Bấm một nút ở trên để sao chép nhanh hoặc xem trước nội dung tại đây..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-layout">
+        <div>
+          <div class="card">
+            <div class="quiz-header">
+              <div>
+                <strong id="quizTitleLabel" style="font-size:16px;">Đang làm bài</strong>
+                <div class="muted" id="quizProgressLabel">Câu 1 / 20</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span id="timerPill" class="timer-pill hidden">45:00</span>
+                <button class="btn btn-sm" onclick="copyCurrentQuestion()">📋 Copy câu này</button>
+                <button class="btn btn-sm" id="flagBtn" onclick="toggleFlagCurrent()">☆ Đánh dấu</button>
+              </div>
+            </div>
+
+            <div class="q-meta">
+              <span class="q-topic-tag" id="qTopicTag"></span>
+              <span class="muted" id="qOrigNum"></span>
+            </div>
+            <h3 class="q-text" id="qText"></h3>
+            <div class="options-list" id="optionsList"></div>
+            <div class="note-box hidden" id="qNoteBox"></div>
+
+            <div class="quiz-footer">
+              <div style="display:flex; gap:8px;">
+                <button class="btn" id="btnPrev" onclick="stepQuestion(-1)">← Câu trước</button>
+                <button class="btn btn-primary" id="btnNext" onclick="stepQuestion(1)">Câu tiếp →</button>
+              </div>
+              <div class="muted" style="font-size:12px;">
+                Phím tắt: <span class="kbd">A</span>–<span class="kbd">D</span> hoặc <span class="kbd">1</span>–<span class="kbd">4</span> chọn đáp án • <span class="kbd">←</span> <span class="kbd">→</span> chuyển câu • <span class="kbd">F</span> đánh dấu
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong>Danh sách câu hỏi</strong>
+              <span class="badge" id="answeredCountBadge">0/0</span>
+            </div>
+            <div class="nav-grid" id="navGrid"></div>
+            <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-success" id="btnSubmitQuiz" onclick="submitQuiz()">✅ Nộp bài &amp; Chấm điểm</button>
+              <button class="btn" onclick="confirmExitQuiz()">🏠 Về trang chủ</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="viewResult" class="hidden">
+      <div class="card" style="text-align:center;">
+        <div class="score-circle">
+          <strong id="resScore10">0.0</strong>
+          <span>Thang điểm 10</span>
+        </div>
+        <h2 style="margin:0 0 6px;" id="resHeading">Hoàn thành bài làm!</h2>
+        <p class="muted" id="resDetail" style="margin:0 0 18px;"></p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="retryWrongFromCurrent()" id="btnRetrySessionWrong">🔁 Làm lại các câu sai trong bài này</button>
+          <button class="btn" onclick="copySessionWrong()">📋 Copy các câu làm sai</button>
+          <button class="btn" onclick="goHome()">🏠 Chọn đề mới</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="margin:0;">Chi tiết bài làm</h3>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-primary" id="revFilterAll" onclick="renderReview('all')">Tất cả</button>
+            <button class="btn btn-sm" id="revFilterWrong" onclick="renderReview('wrong')">Chỉ câu sai / chưa làm</button>
+            <button class="btn btn-sm" id="revFilterCorrect" onclick="renderReview('correct')">Chỉ câu đúng</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="quizDataScript" type="application/json">[{"id":"part1","name":"Phần 1: Đề thi kết thúc Học phần 1 (Chuyên đề 4 – 9)","shortName":"Phần 1 (122 câu)","groups":[{"title":"CHUYÊN ĐỀ 4: CHIẾN TRANH NHÂN DÂN BẢO VỆ TỔ QUỐC","questions":[{"uid":"P1_G1_1","num":"1","q":"Tiềm lực quốc phòng - an ninh được thể hiện ở tất cả các lĩnh vực nhưng tập trung ở:","opts":["Tiềm lực chính trị, tinh thần, khoa học và công nghệ","Tiềm lực kinh tế, quân sự, an ninh","Tiềm lực công nghiệp quốc phòng, khoa học quân sự","Cả A và B."],"ans":3,"note":"","lockOpts":true},{"uid":"P1_G1_2","num":"2","q":"Xây dựng tiềm lực kinh tế của nền QPTD cần đặc biệt quan tâm nội dung nào?","opts":["Phát triển toàn diện tất cả các ngành, các lĩnh vực kinh tế","Đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước.","Không ngừng cải thiện đời sống vật chất, tinh thần cho các lực lượng vũ trang","Có kế hoạch chuyển sản xuất từ thời bình sang thời chiến."],"ans":1,"note":"","lockOpts":true},{"uid":"P1_G1_3","num":"3","q":"Xây dựng tiềm lực khoa học công nghệ của nền quốc phòng toàn dân – an ninh nhân dân:","opts":["Tạo khả năng về khoa học, công nghệ của quốc gia có thể khai thác, phục vụ QP-AN.","Tạo nên khả năng về vũ khí trang bị kỹ thuật để phòng thủ đất nước","Tạo nên khả năng huy động đội ngũ cán bộ khoa học kỹ thuật phục vụ các lực lượng vũ trang","Tạo khả năng ứng dụng kết quả nghiên cứu khoa học công nghệ vào QP-AN"],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G1_4","num":"4","q":"Tiềm lực chính trị, tinh thần trong nội dung xây dựng nền QP toàn dân - AN nhân dân:","opts":["Là khả năng về chính trị, tinh thần của xã hội để thực hiện nhiệm vụ QP-AN","Là khả năng về chính trị, tinh thần chiến đấu chống quân xâm lược của nhân dân","Là khả năng về chính trị, tinh thần có thể huy động nhằm tạo thành sức mạnh để thực hiện nhiệm vụ quốc phòng - an ninh.","Là khả năng về chính trị, tinh thần tiềm ẩn của nhân dân chưa được huy động để thực hiện nhiệm vụ quốc phòng - an ninh."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G1_5","num":"5","q":"Một trong các nội dung xây dựng nền quốc phòng toàn dân, an ninh nhân dân là:","opts":["Xây dựng thế trận quốc phòng toàn dân và chiến tranh nhân dân","Xây dựng thế trận quốc phòng, an ninh nhân dân.","Xây dựng thế trận bố trí lực lượng quốc phòng toàn dân","Xây dựng thế trận quốc phòng hiện đại của các quân binh chủng"],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G1_6","num":"6","q":"Một trong những nội dung xây dựng tiềm lực quân sự, an ninh là:","opts":["Kết hợp chặt chẽ xây dựng thế trận quốc phòng và chiến tranh nhân dân","Kết hợp chặt chẽ giữa chống thù trong và diệt giặc bên ngoài","Kết hợp chặt chẽ xây dựng thế trận an ninh nhân dân với chiến tranh nhân dân","Gắn công nghiệp hóa, hiện đại hóa đất nước với tăng cường vũ khí trang bị cho LLVT."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G1_7","num":"7","q":"Một trong những nội dung xây dựng thế trận QP toàn dân - AN nhân dân là:","opts":["Tổ chức phòng thủ dân sự, kết hợp cải tạo địa hình với xây dựng hạ tầng và các công trình QP-AN.","Tổ chức phòng thủ dân sự bảo đảm an toàn cho người","Tổ chức phòng thủ dân sự, chủ động tiến công tiêu diệt địch.","Tổ chức phòng thủ dân sự đảm bảo an toàn cho người và của cải vật chất"],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G1_8","num":"8","q":"Lực lượng trong chiến tranh bảo vệ Tổ quốc gồm:","opts":["Lực lượng vũ trang gồm ba thứ quân","Lực lượng toàn dân lấy lực lượng vũ trang ba thứ quân làm nòng cốt.","Lực lượng vũ trang ba thứ quân kết hợp các lực lượng vũ trang khác","Là sự phối hợp giữa các lực lượng"],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G1_9","num":"9","q":"Lực lượng toàn dân trong chiến tranh nhân dân được tổ chức thành:","opts":["Lực lượng quân đội nhân dân và công an nhân dân","Lực lượng quân đội nhân dân và dân quân tự vệ","Lực lượng quần chúng rộng rãi và lực lượng quân sự.","Lực lượng chiến đấu và lực lượng sản xuất"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G1_10","num":"10","q":"Một trong những mục đích của chiến tranh nhân dân Việt Nam là:","opts":["Bảo vệ vững chắc độc lập chủ quyền, thống nhất toàn vẹn lãnh thổ","Bảo vệ lợi ích quốc gia dân tộc","Bảo vệ Đảng, Nhà nước, nhân dân và chế độ xã hội chủ nghĩa","Tất cả đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P1_G1_11","num":"11","q":"Quan điểm nào mang tính chủ đạo xuyên suốt trong quá trình tiến hành chiến tranh nhân dân là:","opts":["Kết hợp vừa kháng chiến vừa kiến quốc.","Kết hợp chặt chẽ giữa đấu tranh quân sự với chính trị, ngoại giao","Toàn dân đánh giặc lấy lực lượng vũ trang làm nòng cốt","Chuẩn bị mọi mặt trong cả nước để đánh lâu dài"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G1_12","num":"12","q":"Điểm mạnh cơ bản của địch khi tiến hành chiến tranh xâm lược nước ta là:","opts":["Vũ khí trang bị tương đối hiện đại","Tiềm lực kinh tế, quân sự, khoa học quân sự rất lớn.","Có lực lượng đồng minh tham gia","Có thể cấu kết với bọn phản động trong nước"],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G1_13","num":"13","q":"Chiến tranh nhân dân bảo vệ Tổ quốc của nhân dân ta có mấy tính chất?","opts":["Có 6 tính chất","Có 5 tính chất","Có 4 tính chất","Có 3 tính chất"],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G1_14","num":"14","q":"Quan điểm thực hiện toàn dân đánh giặc trong chiến tranh nhân dân bảo vệ Tổ quốc có nghĩa là:","opts":["Là điều kiện để mỗi người dân được tham gia đánh giặc, giữ nước","Là điều kiện để phát huy cao nhất yếu tố con người trong chiến tranh","Là điều kiện phát huy cao nhất sức mạnh tổng hợp trong cuộc chiến tranh","Là điều kiện để thực hiện đánh giặc rộng khắp"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G1_15","num":"15","q":"Có mấy quan điểm chính của Đảng ta về chiến tranh nhân dân?","opts":["Có 5 quan điểm","Có 4 quan điểm","Có 6 quan điểm","Có 7 quan điểm"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G1_16","num":"16","q":"Trong bốn mặt trận sau, mặt trận nào có ý nghĩa quyết định trong chiến tranh?","opts":["Mặt trận kinh tế","Mặt trận quân sự.","Mặt trận ngoại giao","Mặt trận chính trị"],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G1_17","num":"17","q":"Theo quan điểm của Đảng ta, yếu tố quyết định thắng lợi trên chiến trường là:","opts":["Vũ khí trang thiết bị hiện đại","Vũ khí hiện đại, nghệ thuật tác chiến cao","Con người và vũ khí, con người là quyết định nhất","Vũ khí hiện đại và người chỉ huy giỏi"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G1_18","num":"18","q":"Đối tượng của chiến tranh nhân dân bảo vệ Tổ quốc Việt Nam XHCN là:","opts":["Chủ nghĩa đế quốc và chủ nghĩa ly khai","Chủ nghĩa đế quốc và các thế lực phản động","Các thế lực phản cách mạng trong và ngoài nước","Các thế lực phản cách mạng trong và ngoài nước"],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G1_19","num":"19","q":"Trong chiến tranh nhân dân, điểm yếu cơ bản của kẻ thù là:","opts":["Không biết được địa hình, thời tiết của ta","Cuộc chiến tranh phi nghĩa bị loài người phản đối","Không phát huy được hiệu quả của vũ khí trang bị","Tất cả đều đúng"],"ans":1,"note":"","lockOpts":true},{"uid":"P1_G1_20","num":"20","q":"Điểm mạnh cơ bản của địch khi tiến hành chiến tranh xâm lược nước ta là:","opts":["Vũ khí trang bị tương đối hiện đại","Tiềm lực kinh tế, quân sự, khoa học quân sự rất lớn","Có lực lượng đồng minh tham gia","Có thể cấu kết với bọn phản động trong nước"],"ans":1,"note":"","lockOpts":false}]},{"title":"CHUYÊN ĐỀ 5: XÂY DỰNG LỰC LƯỢNG VŨ TRANG NHÂN DÂN","questions":[{"uid":"P1_G2_1","num":"1","q":"Lực lượng vũ trang nhân dân có nhiệm vụ?","opts":["Chiến đấu giành và giữ độc lập, chủ quyền thống nhất và toàn vẹn lãnh thổ của Tổ quốc, bảo vệ an ninh quốc gia và trật tự an toàn xã hội.","Bảo vệ nhân dân, bảo vệ chế độ xã hội chủ nghĩa và những thành quả cách mạng, cùng toàn dân xây dựng đất nước.","Là lực lượng xung kích trong khởi nghĩa toàn dân giành chính quyền, là lực lượng nòng cốt của quốc phòng toàn dân và chiến tranh nhân dân.","Cả A, B và C đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P1_G2_2","num":"2","q":"Những đặc điểm có liên quan đến xây dựng lực lượng vũ trang nhân dân ta hiện nay?","opts":["Xây dựng lực lượng vũ trang nhân dân trong điều kiện quốc tế đã thay đổi, có nhiều diễn biến phức tạp.","Cả nước đang thực hiện hai nhiệm vụ chiến lược xây dựng và bảo vệ Tổ quốc xã hội chủ nghĩa, trong khi chủ nghĩa đế quốc và các thế lực thù địch chống phá ta quyết liệt.","Sự nghiệp đổi mới đã đạt được nhiều thành tựu to lớn, đất nước ta bước sang thời kỳ đẩy mạnh công nghiệp hóa - hiện đại hóa và hội nhập kinh tế thế giới toàn diện hơn và thực trạng của lực lượng vũ trang nhân dân ta.","Cả A, B và C đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P1_G2_3","num":"3","q":"Những quan điểm, nguyên tắc cơ bản xây dựng lực lượng vũ trang nhân dân trong thời kỳ mới?","opts":["Giữ vững và tăng cường sự lãnh đạo của Đảng Cộng sản Việt Nam đối với lực lượng vũ trang nhân dân.","Xây dựng lực lượng vũ trang chuyên nghiệp.","Lấy chất lượng là chính, lấy xây dựng chính trị làm cơ sở.","Cả A và C đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P1_G2_4","num":"4","q":"Phương hướng chung xây dựng lực lượng vũ trang nhân dân trong giai đoạn mới được Đại hội lần thứ XIII của Đảng và Nghị quyết Đại hội lần thứ XI Đảng bộ Quân đội xác định?","opts":["\"... phấn đấu từ năm 2025 xây dựng Quân đội và Công an hiện đại, thực hiện tốt vai trò nòng cốt trong xây dựng nền quốc phòng toàn dân; xây dựng lực lượng DBĐV hùng hậu với chất lượng ngày càng cao, DQTV vững mạnh, rộng khắp...\"","\"... phấn đấu từ năm 2030 xây dựng Quân đội và Công an hiện đại, thực hiện tốt vai trò nòng cốt trong xây dựng nền quốc phòng toàn dân; xây dựng lực lượng DBĐV hùng hậu với chất lượng ngày càng cao, DQTV vững mạnh, rộng khắp...\"","\"... phấn đấu từ năm 2045 xây dựng Quân đội và Công an hiện đại, thực hiện tốt vai trò nòng cốt trong xây dựng nền quốc phòng toàn dân; xây dựng lực lượng DBĐV hùng hậu với chất lượng ngày càng cao, DQTV vững mạnh, rộng khắp...\"","Cả A, B và C đều sai."],"ans":1,"note":"","lockOpts":true},{"uid":"P1_G2_5","num":"5","q":"Phương hướng cụ thể xây dựng lực lượng vũ trang nhân dân trong giai đoạn mới xác định mục tiêu nào sau đây đúng?","opts":["Đến năm 2025, Quân đội và Công an cơ bản hoàn thành việc điều chỉnh tổ chức biên chế theo hướng tinh, gọn, mạnh.","Đến năm 2030 xây dựng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại.","Đến năm 2045 xây dựng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại.","Cả A và B đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P1_G2_6","num":"6","q":"Mục tiêu xây dựng Quân đội đến năm 2030 được Đại hội lần thứ XIII của Đảng xác định?","opts":["Xây dựng Quân đội nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại; vững mạnh về chính trị, tư tưởng, đạo đức.","Xây dựng Quân đội nhân dân cách mạng, chính quy, hiện đại; vững mạnh về chính trị, tư tưởng, đạo đức, tổ chức và cán bộ.","Xây dựng Quân đội nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại; vững mạnh về chính trị, tổ chức.","Xây dựng Quân đội nhân dân cách mạng, chính quy, tinh nhuệ, từng bước hiện đại."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G2_7","num":"7","q":"Trong phương hướng cụ thể xây dựng Quân đội \"cách mạng, chính quy, tinh nhuệ, từng bước hiện đại\" đâu là nội dung cơ bản hàng đầu?","opts":["Xây dựng Quân đội hiện đại.","Xây dựng Quân đội tinh nhuệ.","Xây dựng Quân đội chính quy.","Xây dựng Quân đội cách mạng."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G2_8","num":"8","q":"Đảng Cộng sản Việt Nam lãnh đạo lực lượng vũ trang nhân dân theo nguyên tắc?","opts":["Trực tiếp, tuyệt đối và toàn diện.","Tuyệt đối, toàn diện, lãnh đạo về chính trị là quyết định.","Tuyệt đối, toàn diện trên mọi lĩnh vực.","Tuyệt đối, trực tiếp về mọi mặt."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G2_9","num":"9","q":"Nội dung cơ bản hàng đầu trong phương hướng xây dựng Quân đội?","opts":["Xây dựng quân đội hiện đại.","Xây dựng quân đội tinh nhuệ.","Xây dựng quân đội chính quy.","Xây dựng quân đội cách mạng."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G2_10","num":"10","q":"Theo tư tưởng Hồ Chí Minh, Quân đội nhân dân Việt Nam có những chức năng gì?","opts":["Chiến đấu, sẵn sàng chiến đấu.","Chiến đấu, công tác, lao động sản xuất.","Chiến đấu và tham gia giữ gìn hòa bình khu vực.","Chiến đấu, lao động, sản xuất, tuyên truyền."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G2_11","num":"11","q":"Lực lượng vũ trang nhân dân Việt Nam?","opts":["Là các tổ chức vũ trang và bán vũ trang của nhân dân Việt Nam.","Là Quân đội nhân dân Việt Nam.","Là Công an nhân dân Việt Nam.","Là Quân đội và Công an."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G2_12","num":"12","q":"Có bao nhiêu đặc điểm liên quan đến xây dựng lực lượng vũ trang nhân dân?","opts":["Có 3 đặc điểm.","Có 4 đặc điểm.","Có 5 đặc điểm.","Có 7 đặc điểm."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G2_13","num":"13","q":"Lực lượng vũ trang nhân dân Việt Nam trong bảo vệ Tổ quốc có vị trí?","opts":["Là lực lượng xung kích trong các nhiệm vụ.","Là lực lượng nòng cốt của quốc phòng toàn dân và chiến tranh nhân dân.","Là lực lượng chủ yếu của sự nghiệp bảo vệ Tổ quốc.","Là lực lượng quyết định của sự nghiệp bảo vệ Tổ quốc."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G2_14","num":"14","q":"Một trong những quan điểm của Đảng về xây dựng lực lượng vũ trang nhân dân là?","opts":["Phát huy truyền thống dân tộc để xây dựng lực lượng vũ trang nhân dân.","Độc lập tự chủ để phát triển lực lượng vũ trang nhân dân.","Tự lực, tự cường xây dựng lực lượng vũ trang nhân dân.","Phát huy nội lực kết hợp sức mạnh thời đại."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G2_15","num":"15","q":"Cơ quan quản lý lực lượng vũ trang nhân dân?","opts":["Quân đội, Công an nhân dân.","Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam.","Đảng Cộng sản Việt Nam.","Chính quyền địa phương các cấp."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G2_16","num":"16","q":"Một trong những quan điểm của Đảng về xây dựng lực lượng vũ trang nhân dân là?","opts":["Xây dựng lực lượng vũ trang nhân dân lấy chất lượng là trọng tâm, lấy chính trị làm chủ yếu.","Xây dựng lực lượng vũ trang nhân dân lấy chất lượng là chính, lấy xây dựng chính trị làm cơ sở.","Xây dựng lực lượng vũ trang nhân dân toàn diện cả về số lượng và chất lượng.","Xây dựng lực lượng vũ trang nhân dân toàn diện, tập trung xây dựng Quân đội."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G2_17","num":"17","q":"Phương hướng xây dựng Quân đội nhân dân hiện nay?","opts":["Xây dựng Quân đội nhân dân cách mạng, chính quy, hiện đại có tinh thần quốc tế vô sản.","Xây dựng Quân đội nhân dân cách mạng, chính quy, từng bước hiện đại.","Xây dựng Quân đội nhân dân cách mạng, chính quy, tinh nhuệ, từng bước hiện đại.","Xây dựng Quân đội nhân dân chính quy, tinh nhuệ, từng bước hiện đại."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G2_18","num":"18","q":"Yếu tố nào sau đây quyết định đến sức mạnh của lực lượng vũ trang?","opts":["Chính trị tinh thần.","Vũ khí trang bị.","Chỉ huy tác chiến.","Kinh tế."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G2_19","num":"19","q":"Xây dựng Quân đội, Công an tinh nhuệ trên các lĩnh vực?","opts":["Chính trị, tư tưởng, công tác huấn luyện.","Chính trị, quân sự, hậu cần.","Chính trị, quân sự, hậu cần kỹ thuật.","Chính trị, tổ chức, kỹ chiến thuật."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G2_20","num":"20","q":"Vấn đề quan trọng nhất trong xây dựng lực lượng vũ trang nhân dân là?","opts":["Phát triển số lượng, chất lượng Đảng viên trong lực lượng vũ trang.","Xây dựng đội ngũ cán bộ làm công tác chính trị trong lực lượng vũ trang.","Giáo dục chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh.","Giữ vững nguyên tắc Đảng lãnh đạo lực lượng vũ trang."],"ans":3,"note":"","lockOpts":false}]},{"title":"CHUYÊN ĐỀ 6: KẾT HỢP PHÁT TRIỂN KINH TẾ - XÃ HỘI VỚI TĂNG CƯỜNG QUỐC PHÒNG - AN NINH","questions":[{"uid":"P1_G3_1","num":"1","q":"Điền vào (...) để hoàn chỉnh nội dung: Trong mối quan hệ giữa kinh tế và quốc phòng thì yếu tố ... suy đến cùng quyết định đến quốc phòng và an ninh.","opts":["Kinh tế.","Văn hóa.","Khoa học.","Ngoại giao."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G3_2","num":"2","q":"Kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh được xác định là quy luật của:","opts":["Chế độ xã hội chủ nghĩa.","Mọi quốc gia có chủ quyền.","Mọi quốc gia dân tộc có độc lập chủ quyền.","Chế độ tư bản chủ nghĩa."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G3_3","num":"3","q":"Kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh trên từng vùng lãnh thổ trên các địa bàn chiến lược, biên giới, biển, đảo, khu kinh tế, khu công nghiệp trọng điểm. Được xác định trong:","opts":["Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ X.","Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ XI.","Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ XII.","Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ XIII."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G3_4","num":"4","q":"Điền vào (...) để hoàn chỉnh nội dung: Để thực hiện thắng lợi hai nhiệm vụ chiến lược của cách mạng Việt Nam, chúng ta phải kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh trong một (...)","opts":["Chủ trương thống nhất.","Quy hoạch thống nhất.","Kế hoạch thống nhất.","Chỉnh thể thống nhất."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G3_5","num":"5","q":"Trong kháng chiến chống thực dân Pháp, để thực hiện tốt sự kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh, Đảng ta đã đề ra một trong những chủ trương là:","opts":["Vừa kháng chiến, vừa kiến quốc.","Vừa đánh, vừa đàm.","Thóc không thiếu một cân, quân không thiếu một người.","Tất cả cho tiền tuyến."],"ans":0,"note":"","lockOpts":true},{"uid":"P1_G3_6","num":"6","q":"Xây dựng chiến lược tổng thể kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh trong thời kỳ mới. Được xác định là một trong những:","opts":["Cơ sở lý luận.","Nội dung.","Giải pháp.","Cơ sở thực tiễn."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G3_7","num":"7","q":"Kinh tế và quốc phòng có mối quan hệ chặt chẽ và tác động qua lại lẫn nhau, trong đó lĩnh vực nào sau đây giữ vai trò quyết định?","opts":["Kinh tế.","Chính trị.","Văn hóa.","Quốc phòng."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G3_8","num":"8","q":"Một trong những giải pháp chủ yếu thực hiện kết hợp phát triển kinh tế, văn hóa, xã hội với quốc phòng và an ninh là:","opts":["Kết hợp trong chiến lược bảo vệ Tổ quốc.","Kết hợp trong các ngành, lĩnh vực chủ yếu.","Kết hợp trong giao thông vận tải, bưu điện, y tế, khoa học, giáo dục và xây dựng cơ bản.","Xây dựng chiến lược tổng thể kết hợp phát triển kinh tế, văn hóa, xã hội với quốc phòng và an ninh trong thời kỳ mới."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G3_9","num":"9","q":"Trong xây dựng các công trình quốc phòng, quân sự, phòng thủ dân sự, thiết bị chiến trường phải bảo đảm tính:","opts":["Cạnh tranh.","Thị trường.","Lưỡng dụng.","Thẩm mỹ."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G3_10","num":"10","q":"Tăng cường sự lãnh đạo của Đảng và hiệu lực quản lý nhà nước của chính quyền các cấp trong thực hiện kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh. Được xác định là một trong những:","opts":["Cơ sở lý luận.","Nội dung.","Giải pháp.","Cơ sở thực tiễn."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G3_11","num":"11","q":"Nơi có mật độ dân cư và tính chất đô thị hóa cao, gắn liền với các khu công nghiệp lớn, đặc khu kinh tế, các liên doanh có vốn đầu tư nước ngoài... Được xác định là một trong những:","opts":["Đặc điểm về khoa học công nghệ của vùng kinh tế biển đảo.","Đặc điểm về an ninh của vùng kinh tế biên giới.","Đặc điểm về quốc phòng của vùng kinh tế vùng núi.","Đặc điểm về kinh tế của vùng kinh tế trọng điểm."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G3_12","num":"12","q":"Là địa bàn sinh sống chủ yếu của đồng bào dân tộc ít người, mật độ dân sống thấp, kinh tế chậm phát triển, trình độ dân trí thấp, đời sống dân cư còn nhiều khó khăn. Được xác định là một trong những:","opts":["Đặc điểm của đồng bằng sông Cửu Long.","Đặc điểm của các vùng miền.","Đặc điểm của các dân tộc thiểu số.","Đặc điểm của vùng núi, biên giới."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G3_13","num":"13","q":"Bồi dưỡng, nâng cao kiến thức, kinh nghiệm kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường củng cố quốc phòng và an ninh cho các đối tượng. Được xác định là một trong những:","opts":["Cơ sở lý luận.","Nội dung.","Giải pháp.","Cơ sở thực tiễn."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G3_14","num":"14","q":"Điền vào (...) để hoàn chỉnh nội dung: Gắn phát triển nông nghiệp với việc giải quyết tốt các vấn đề xã hội, xây dựng nông thôn mới bảo đảm an ninh lương thực và an ninh nông thôn, góp phần tạo thế trận phòng thủ, (...)","opts":["\"thế trận biển, đảo\" vững chắc.","\"thế trận lòng dân\" vững chắc.","\"thế trận an ninh nhân dân\" vững chắc.","\"thế trận quốc phòng\" vững chắc."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G3_15","num":"15","q":"Khi xây dựng bất cứ công trình nào, ở đâu, quy mô nào cũng phải tính đến yếu tố tự bảo vệ và có thể chuyển hóa phục vụ được cho cả quốc phòng, an ninh, cho phòng thủ tác chiến và phòng thủ dân sự. Được xác định là một trong những nội dung:","opts":["Kết hợp kinh tế với quốc phòng trong giao thông vận tải.","Kết hợp kinh tế với quốc phòng trong xây dựng cơ bản.","Kết hợp kinh tế với quốc phòng trong công nghiệp.","Kết hợp kinh tế với quốc phòng trong bưu chính viễn thông."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G3_16","num":"16","q":"Trong quy hoạch, kế hoạch xây dựng các thành phố, các khu công nghiệp cần lựa chọn quy mô trung bình, bố trí phân tán, trải dài trên diện rộng, không nên xây dựng thành những siêu đô thị lớn. Để làm gì?","opts":["Để thuận lợi cho quản lý, giữ gìn an ninh chính trị trong thời bình và hạn chế hậu quả tiến công hỏa lực của địch khi có chiến tranh.","Để thuận lợi cho quản lý, giữ gìn an ninh, thu hút các nhà đầu tư nước ngoài.","Để thuận lợi cho quản lý, giữ gìn an ninh, khai thác tiềm năng của từng địa phương.","Để thuận lợi cho quản lý, giữ gìn an ninh, điều chỉnh mật độ dân cư."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G3_17","num":"17","q":"\"Kết hợp chặt chẽ phát triển kinh tế, văn hóa, xã hội với củng cố tăng cường quốc phòng, an ninh trên từng vùng lãnh thổ, trên các địa bàn chiến lược, biên giới, biển, đảo, khu kinh tế, khu công nghiệp trọng điểm\". Đảng ta xác định trong:","opts":["Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ X.","Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ XI.","Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ XII.","Văn kiện Đại hội đại biểu Đảng toàn quốc lần thứ XIII."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G3_18","num":"18","q":"Thực chất kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh nhằm:","opts":["Đẩy mạnh, thu hút nguồn vốn đầu tư từ nước ngoài.","Tạo điều kiện thuận lợi cho doanh nghiệp nước ngoài đầu tư kinh tế.","Xây dựng vùng kinh tế biên giới, biển, đảo của đất nước.","Thực hiện thắng lợi hai nhiệm vụ chiến lược xây dựng và bảo vệ Tổ quốc."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G3_19","num":"19","q":"Đâu là một trong những nội dung của kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh?","opts":["Kết hợp trong xác định chiến lược phát triển kinh tế, văn hóa, xã hội.","Tăng cường sự lãnh đạo của Đảng và hiệu lực quản lý Nhà nước của chính quyền các cấp trong thực hiện kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh.","Xây dựng chiến lược tổng thể kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh trong thời kỳ mới.","Bồi dưỡng nâng cao kiến thức, kinh nghiệm kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh cho các đối tượng."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G3_20","num":"20","q":"Đâu là một trong những nội dung của kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh?","opts":["Kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh trong phát triển các vùng lãnh thổ.","Bồi dưỡng nâng cao kiến thức, kinh nghiệm kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh cho các đối tượng.","Tăng cường sự lãnh đạo của Đảng và hiệu lực quản lý Nhà nước của chính quyền các cấp trong thực hiện kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh.","Xây dựng chiến lược tổng thể kết hợp phát triển kinh tế, văn hóa, xã hội với tăng cường quốc phòng và an ninh trong thời kỳ mới."],"ans":0,"note":"","lockOpts":false}]},{"title":"CHUYÊN ĐỀ 7: NGHỆ THUẬT QUÂN SỰ VIỆT NAM","questions":[{"uid":"P1_G4_1","num":"1","q":"Em hãy cho biết quy luật tồn tại và phát triển của dân tộc Việt Nam là gì?","opts":["Chống kẻ thù.","Dựng nước đi đôi với giữ nước.","Chống thiên tai.","Phát triển kinh tế."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G4_2","num":"2","q":"Em hãy cho biết chiến thắng nào của dân tộc ta đã chấm dứt hơn một nghìn năm Bắc thuộc, mở ra kỷ nguyên độc lập, tự chủ?","opts":["Chiến thắng trên sông Như Nguyệt của Lý Thường Kiệt năm 1077.","Chiến thắng trên sông Bạch Đằng của Trần Hưng Đạo năm 2088 [nguyên bản in 2088, thực tế là 1288].","Chiến thắng trên sông Bạch Đằng của Ngô Quyền năm 938.","Chiến thắng trên sông Bạch Đằng của Lê Hoàn năm 981."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G4_3","num":"3","q":"Em hãy cho biết nguyên nhân chủ yếu nào mà nước ta luôn bị các thế lực ngoại xâm nhòm ngó?","opts":["Do giàu có.","Do đất rộng người đông.","Do có nền văn hóa đa dạng.","Do có vị trí chiến lược."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G4_4","num":"4","q":"Em hãy cho biết kẻ thù muốn xâm lược Việt Nam ta nhằm mục đích gì?","opts":["Đầu cầu để bành trướng khắp vùng Đông - Nam Á.","Khu tự trị.","Khu đặc quyền kinh tế.","Tất cả đều đúng."],"ans":0,"note":"","lockOpts":true},{"uid":"P1_G4_5","num":"5","q":"Em hãy cho biết tư tưởng chỉ đạo tác chiến \"Tiên phát chế nhân\" ở nước ta do ai khởi xướng?","opts":["Trần Hưng Đạo.","Nguyễn Trãi.","Lý Thường Kiệt.","Lê Hoàn."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G4_6","num":"6","q":"Em hãy cho biết quân, dân thời kỳ nào ở nước ta đã tổ chức cho toàn dân thực hiện kế \"Thanh dã\" (Thành không, nhà trống)?","opts":["Nhà Lý.","Nhà Trần.","Nhà Hồ.","Nhà Hậu Lê."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G4_7","num":"7","q":"Em hãy cho biết lực lượng đánh giặc trong nghệ thuật chiến tranh nhân dân của ông, cha ta là lực lượng nào?","opts":["Lực lượng vũ trang.","Toàn thể thanh niên.","Toàn dân.","Những người đủ tuổi quy định."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G4_8","num":"8","q":"Em hãy cho biết những chiến thắng trên sông Bạch Đằng, ông cha ta đã tận dụng hiện tượng tự nhiên gì để chống giặc?","opts":["Gió.","Lốc xoáy.","Thủy triều.","Mưa."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G4_9","num":"9","q":"Em hãy cho biết tư tưởng chỉ đạo xuyên suốt trong nghệ thuật đánh giặc của dân tộc Việt Nam là gì?","opts":["Chủ động phòng thủ.","Tích cực, chủ động tiến công.","Nghi binh lừa địch.","Đánh nhanh thắng nhanh."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G4_10","num":"10","q":"Em hãy cho biết kế sách cơ bản trong nghệ thuật đánh giặc của dân tộc Việt Nam là gì?","opts":["\"Ngụ binh ư nông\".","\"Tiên phát chế nhân\".","\"Dĩ bất biến, ứng vạn biến\".","\"Khoan thư sức dân\"."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G4_11","num":"11","q":"Em hãy cho biết trong chống giặc ngoại xâm, ông cha ta đã biết kết hợp chặt chẽ các mặt trận quân sự, chính trị, ngoại giao và binh vận nhằm mục đích gì?","opts":["Tạo niềm tin đánh giặc.","Tạo động lực cho hậu phương.","Tạo ra sức mạnh tổng hợp.","Tạo ra thời gian và không gian chống giặc."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G4_12","num":"12","q":"Em hãy cho biết nghệ thuật quân sự Việt Nam từ khi có Đảng lãnh đạo đã có bước phát triển về chất so với nghệ thuật quân sự truyền thống, cơ sở nào quyết định điều đó?","opts":["Chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh.","Đấu tranh quân sự, chính trị, ngoại giao và binh vận.","Truyền thống đánh giặc, lấy ít địch nhiều, lấy yếu chống mạnh.","Nghệ thuật vừa đánh vừa nghi binh và đánh vu hồi."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G4_13","num":"13","q":"Em hãy cho biết cơ sở hình thành nghệ thuật quân sự Việt Nam từ khi có Đảng lãnh đạo?","opts":["Tư tưởng quân sự Hồ Chí Minh.","Truyền thống đánh giặc của tổ tiên.","Chủ nghĩa Mác - Lênin về chiến tranh, quân đội và bảo vệ Tổ quốc.","Tất cả đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P1_G4_14","num":"14","q":"Em hãy cho biết các bộ phận hợp thành nghệ thuật quân sự Việt Nam từ khi có Đảng lãnh đạo?","opts":["Chiến thuật; phương thức tiến hành chiến tranh và chiến lược quân sự.","Chiến lược quân sự, nghệ thuật chiến dịch và chiến thuật.","Phương châm tiến hành chiến tranh; chiến thuật và nghệ thuật chiến dịch.","Nghệ thuật chiến dịch; phương thức tiến hành chiến tranh và chiến lược quân sự."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G4_15","num":"15","q":"Em hãy cho biết bộ phận nào đóng vai trò chủ đạo và quyết định nghệ thuật quân sự Việt Nam từ khi có Đảng lãnh đạo?","opts":["Chiến thuật.","Phương châm và phương thức tiến hành chiến tranh.","Chiến lược quân sự.","Nghệ thuật chiến dịch."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G4_16","num":"16","q":"Em hãy cho biết Lý Thường Kiệt sử dụng biện pháp \"Tiên phát chế nhân\" nghĩa là?","opts":["Chuẩn bị chu đáo, chặn đánh địch từ khi mới xâm lược.","Chuẩn bị thế trận phòng thủ, chống địch làm địch bị động.","Chuẩn bị đầy đủ vũ khí trang bị để giành thế chủ động đánh địch.","Chủ động tiến công trước để đẩy kẻ thù vào thế bị động."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G4_17","num":"17","q":"Em hãy cho biết một trong những nội dung nghệ thuật đánh giặc của ông cha ta là gì?","opts":["Lấy nhỏ địch lớn, lấy ít địch nhiều, lấy yếu địch mạnh.","Lấy nhỏ đánh lớn, lấy ít đánh nhiều, lấy yếu đánh mạnh.","Lấy nhỏ đánh lớn, lấy ít địch nhiều, lấy yếu chống mạnh.","Lấy nhỏ thắng lớn, lấy ít thắng nhiều, lấy yếu thắng mạnh."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G4_18","num":"18","q":"Em hãy cho biết trong nghệ thuật kết hợp đấu tranh giữa các mặt trận thì chính trị được xác định?","opts":["Là mặt trận quan trọng nhất, chủ yếu nhất.","Là mặt trận quyết định thắng lợi trực tiếp.","Là cơ sở để tạo ra sức mạnh quân sự.","Là mặt trận quyết định thắng trực tiếp."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G4_19","num":"19","q":"Em hãy cho biết sau Cách mạng tháng 8 năm 1945 đối tượng tác chiến của quân và dân ta là?","opts":["Quân đội Anh, quân đội Tưởng.","Quân đội Nhật, quân đội Pháp.","Quân đội Nhật, quân đội Tưởng.","Quân đội Pháp xâm lược."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G4_20","num":"20","q":"Em hãy cho biết khi Mỹ xâm lược Việt Nam, Đảng ta nhận định?","opts":["Mỹ rất giàu và rất mạnh.","Mỹ giàu nhưng không mạnh.","Mỹ không giàu nhưng rất mạnh.","Mỹ tuy giàu nhưng rất yếu."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G4_21","num":"21","q":"Em hãy cho biết một số loại hình chiến dịch cơ bản trong nghệ thuật quân sự Việt Nam?","opts":["Chiến dịch tiến công, phản công, vận động, phục kích, tập kích.","Chiến dịch tiến công, phản công, phòng ngự, phòng không, tiến công tổng hợp.","Chiến dịch tiến công, phòng ngự, phục kích, tập kích.","Chiến dịch tiến công, phục kích, phòng không, tiến công tổng hợp."],"ans":3,"note":"[Lưu ý: Theo giáo trình chuẩn là đáp án B]","lockOpts":false},{"uid":"P1_G4_22","num":"22","q":"Em hãy cho biết trong chiến dịch Điện Biên Phủ chúng ta đã thay đổi phương châm tác chiến đó là?","opts":["Từ đánh lâu dài sang đánh nhanh, thắng nhanh.","Từ đánh nhanh, thắng nhanh sang đánh lâu dài.","Từ đánh lâu dài sang đánh chắc, tiến chắc.","Từ đánh nhanh, thắng nhanh sang đánh chắc, tiến chắc."],"ans":3,"note":"","lockOpts":false}]},{"title":"CHUYÊN ĐỀ 8: XÂY DỰNG VÀ BẢO VỆ CHỦ QUYỀN BIỂN, ĐẢO, BIÊN GIỚI QUỐC GIA","questions":[{"uid":"P1_G5_1","num":"1","q":"Em hãy cho biết có mấy yếu tố để cấu thành Quốc gia?","opts":["2","3","4","5"],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G5_2","num":"2","q":"Em hãy cho biết Lãnh thổ quốc gia Việt Nam có bao nhiêu vùng?","opts":["2","3","4","5"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_3","num":"3","q":"Em hãy cho biết Biên giới quốc gia của nước Cộng hòa xã hội chủ nghĩa Việt Nam: \"Là đường và mặt thẳng đứng theo đường đó để xác định giới hạn lãnh thổ đất liền, các đảo, các quần đảo trong đó có quần đảo Hoàng Sa và quần đảo Trường Sa, vùng biển, lòng đất, vùng trời của nước Cộng hòa xã hội chủ nghĩa Việt Nam\" được thể hiện tại văn bản nào?","opts":["Luật Biên giới quốc gia năm 2003.","Luật Biển Việt Nam năm 2012.","Luật Biên phòng năm 2020.","Luật Đất đai năm 2024."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G5_4","num":"4","q":"Em hãy cho biết Biên giới quốc gia Việt Nam được xác định trên cơ sở pháp lý nào?","opts":["Biên giới quốc gia được xác định bằng văn bản ký kết giữa Việt Nam và các nước có chung đường biên giới và tuân thủ các Điều ước quốc tế về biên giới trên đất liền và trên biển.","Biên giới quốc gia được xác định bằng điều ước quốc tế mà Việt Nam ký kết hoặc gia nhập.","Biên giới quốc gia được xác định bằng điều ước quốc tế mà Việt Nam ký kết hoặc gia nhập hoặc do pháp luật Việt Nam quy định.","Biên giới quốc gia Việt Nam được pháp luật Việt Nam quy định."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_5","num":"5","q":"Em hãy cho biết Biên giới quốc gia Việt Nam gồm mấy bộ phận?","opts":["3","4","5","6"],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G5_6","num":"6","q":"Em hãy cho biết khu vực Biên giới Việt Nam gồm mấy khu vực?","opts":["5","4","3","2"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_7","num":"7","q":"Em hãy cho biết khu vực biên giới trên không của Việt Nam có chiều rộng bao nhiêu Kilômét?","opts":["08 Kilômét","10 Kilômét","12 Kilômét","14 Kilômét"],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G5_8","num":"8","q":"Em hãy cho biết khi phát hiện mốc quốc giới bị hư hại, bị mất, bị sai lệch vị trí làm chệch hướng đi của đường biên giới quốc gia, người phát hiện phải báo ngay cho cơ quan nào?","opts":["Báo ngay cho cơ quan Công an huyện biết.","Báo ngay cho Bộ Chỉ huy Bộ đội Biên phòng biết.","Báo ngay cho chính quyền địa phương biết.","Báo ngay cho Bộ đội Biên phòng, chính quyền địa phương, cơ quan nơi gần nhất biết."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G5_9","num":"9","q":"Em hãy cho biết từ viết tắt DOC là gì?","opts":["DOC là tên viết tắt tiếng Anh của Tuyên bố về cách ứng xử của các bên trên Biển Đông năm 2002.","DOC là tên viết tắt tiếng Anh của quyền tài phán trên Biển Đông.","DOC là tên viết tắt tiếng Anh của Bộ Quy tắc ứng xử ở Biển Đông.","Tất cả đều sai."],"ans":0,"note":"","lockOpts":true},{"uid":"P1_G5_10","num":"10","q":"Em hãy cho biết tàu ngầm nước ngoài khi thực hiện quyền đi qua không gây hại trong lãnh hải Việt Nam phải tuân theo quy định nào?","opts":["Được phép đi ngầm nhưng phải báo cáo với chính quyền Việt Nam đường đi (hành trình), thời điểm qua lãnh hải Việt Nam.","Được phép đi ngầm nhưng phải tuân theo quy định của pháp luật Việt Nam và điều ước quốc tế mà Việt Nam ký kết hoặc gia nhập.","Phải tuân theo quy định của pháp luật Việt Nam và điều ước quốc tế mà Việt Nam ký kết hoặc gia nhập; phải đi nổi và treo cờ quốc tịch.","Phải đi nổi và báo cáo với chính quyền Việt Nam đường đi (hành trình), thời điểm qua lãnh hải Việt Nam."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_11","num":"11","q":"Em hãy cho biết hiện nay huyện đảo Trường Sa thuộc quyền quản lý hành chính của tỉnh (thành phố) nào?","opts":["Tỉnh Bình Định.","Tỉnh Phú Yên.","Tỉnh Khánh Hòa.","Thành phố Đà Nẵng."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_12","num":"12","q":"Em hãy cho biết vùng đặc quyền kinh tế của nước CHXHCNVN có chiều rộng bao nhiêu hải lý?","opts":["12 hải lý","100 hải lý","200 hải lý","350 hải lý"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_13","num":"13","q":"Em hãy cho biết Lãnh hải của nước CHXHCNVN rộng bao nhiêu hải lý?","opts":["8 hải lý","10 hải lý","12 hải lý","14 hải lý"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_14","num":"14","q":"Em hãy cho biết bờ biển nước ta nằm ở phía nào của Biển Đông?","opts":["Phía Nam của Biển Đông.","Phía Tây của Biển Đông.","Phía Đông của Biển Đông.","Phía Bắc của Biển Đông."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G5_15","num":"15","q":"Em hãy cho biết Lãnh hải là gì?","opts":["Là vùng biển có chiều rộng 12 hải lý tính từ đường cơ sở ra phía biển.","Là vùng biển có chiều rộng 12 hải lý tính từ bờ ra phía biển.","Là vùng biển có chiều rộng 13 hải lý tính từ đường cơ sở ra phía biển.","Là vùng biển có chiều rộng 14 hải lý tính từ đường cơ sở ra phía biển."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G5_16","num":"16","q":"Em hãy cho biết vùng nước lãnh hải của lãnh thổ quốc gia là gì?","opts":["Là vùng biển nằm bên ngoài và tiếp liền với vùng tiếp giáp lãnh hải.","Là vùng biển có chiều rộng 12 hải lý tính từ đường cơ sở vào trong.","Là vùng biển có chiều rộng 12 hải lý tính từ đường cơ sở.","Là vùng biển nằm bên ngoài vùng nội thủy có chiều rộng 24 hải lý."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_17","num":"17","q":"Em hãy cho biết tàu thuyền của các quốc gia khác có được đi lại trong vùng lãnh hải của Việt Nam không?","opts":["Không được đi lại.","Được phép đi lại khi Chính phủ Việt Nam cho phép.","Được phép đi lại tự do.","Được phép đi lại không gây hại."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G5_18","num":"18","q":"Em hãy cho biết thế nào là chủ quyền quốc gia?","opts":["Là quyền tối cao của một quốc gia trong phạm vi lãnh thổ của mình.","Là quyền thiêng liêng mọi vấn đề chính trị, kinh tế, văn hóa - xã hội do quốc gia quyết định.","Là quyền làm chủ một cách độc lập, toàn vẹn và đầy đủ về mọi mặt lập pháp, hành pháp và tư pháp.","Là quyền tự quyết định mọi vấn đề đối nội, đối ngoại của quốc gia."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_19","num":"19","q":"Em hãy cho biết đặc trưng cơ bản, quan trọng nhất của một quốc gia là gì?","opts":["Chủ quyền lãnh thổ quốc gia.","Hòa bình, độc lập, tự chủ.","Chủ quyền quốc gia.","Quyền lực đối nội, đối ngoại của quốc gia."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G5_20","num":"20","q":"Em hãy cho biết biên giới quốc gia được cấu thành bởi bộ phận nào sau đây?","opts":["Biên giới quốc gia trên đất liền, biên giới quốc gia trên biển và trên không.","Biên giới quốc gia trên không, biên giới quốc gia trên đất liền và trong lòng đất.","Biên giới quốc gia trong lòng đất và biên giới quốc gia trên biển.","Biên giới quốc gia trên đất liền, trên biển, trên không và trong lòng đất."],"ans":3,"note":"","lockOpts":false}]},{"title":"CHUYÊN ĐỀ 9: XÂY DỰNG LỰC LƯỢNG DÂN QUÂN TỰ VỆ, DỰ BỊ ĐỘNG VIÊN VÀ ĐỘNG VIÊN CÔNG NGHIỆP PHỤC VỤ CHO QUỐC PHÒNG","questions":[{"uid":"P1_G6_1","num":"1","q":"Em hãy chọn ý đúng nhất: \"Dân quân tự vệ là gì?\"","opts":["Là lực lượng phòng thủ dân sự.","Là một bộ phận của Quân đội nhân dân Việt Nam.","Là lực lượng vũ trang quần chúng không thoát ly sản xuất, công tác.","Là một bộ phận của lực lượng vũ trang không thoát ly sản xuất, công tác."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G6_2","num":"2","q":"Em hãy chọn ý đúng nhất: \"Đặc điểm của dân quân tự vệ\"?","opts":["Là lực lượng phòng thủ dân sự.","Là lực lượng vũ trang quần chúng ở địa phương.","Là lực lượng vũ trang chuyên nghiệp.","Là một bộ phận của quân đội."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G6_3","num":"3","q":"Độ tuổi tham gia dân quân tự vệ?","opts":["Nam từ đủ 18 đến hết 45 tuổi, nữ từ đủ 18 đến hết 40 tuổi, phẩm chất chính trị tốt.","Nam 18 đến hết 45 tuổi, nữ 18 đến hết 40 tuổi, phẩm chất chính trị tốt.","Nam đủ 18 đến 45 tuổi, nữ đủ 18 đến 40 tuổi, phẩm chất chính trị tốt.","Mọi công dân của nước Cộng hòa xã hội chủ nghĩa Việt Nam."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G6_4","num":"4","q":"Thời hạn phục vụ của Dân quân thường trực là mấy năm?","opts":["2 năm","3 năm","4 năm","5 năm"],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G6_5","num":"5","q":"Lực lượng dân quân tự vệ được tổ chức gồm mấy thành phần?","opts":["4","3","5","6"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G6_6","num":"6","q":"Ai lãnh đạo lực lượng dân quân tự vệ?","opts":["Đảng bộ các cấp.","Giám đốc các doanh nghiệp, thủ trưởng các cơ quan.","Chỉ huy quân sự các cấp.","Chủ tịch Ủy ban nhân dân các cấp."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G6_7","num":"7","q":"Khi chưa có tổ chức Đảng, doanh nghiệp được xây dựng tự vệ thì do ai lãnh đạo?","opts":["Ủy ban nhân dân các cấp.","Cấp ủy Đảng địa phương.","Giám đốc doanh nghiệp.","Đảng ủy quân sự địa phương (Cấp huyện, cấp tỉnh)."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G6_8","num":"8","q":"Hình thức tác chiến của dân quân tự vệ là?","opts":["Tổ chức các chiến dịch lớn.","Kìm giữ, tiêu hao, quấy rối địch.","Tác chiến theo đội hình chính quy.","Tiến hành chiến tranh công nghệ cao."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G6_9","num":"9","q":"Vai trò của dân quân tự vệ trong khu vực phòng thủ?","opts":["Là lực lượng đầu tiên ngăn chặn, đánh trả địch.","Là lực lượng phục vụ cho bộ đội chủ lực.","Là lực lượng bảo đảm hậu cần cho bộ đội chủ lực.","Là lực lượng hiệp đồng của bộ đội chủ lực."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G6_10","num":"10","q":"Khi doanh nghiệp chưa đủ điều kiện để xây dựng lực lượng Tự vệ, giám đốc phải làm gì?","opts":["Cho nhân viên chờ đợi.","Bảo đảm thời gian và kinh phí để nhân viên tham gia dân quân tại địa phương.","Cho tự lo liệu việc tham gia dân quân tại địa phương.","Không cho phép tham gia dân quân tại địa phương."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G6_11","num":"11","q":"Trong chống chiến tranh công nghệ cao, Dân quân tự vệ có vai trò gì không?","opts":["Không còn tác dụng gì.","Để răn đe địch.","Càng quan trọng hơn.","Vẫn như trước."],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G6_12","num":"12","q":"Dân quân tự vệ mang bản chất giai cấp nào?","opts":["Mang bản chất giai cấp công nông.","Mang bản chất giai cấp nông dân.","Mang bản chất giai cấp cách mạng.","Mang bản chất giai cấp công nhân."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G6_13","num":"13","q":"Lực lượng quân nhân dự bị gồm?","opts":["Sĩ quan dự bị.","Dân quân tự vệ.","Quân nhân chuyên nghiệp và Hạ sĩ quan, binh sĩ dự bị.","Cả A và C đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P1_G6_14","num":"14","q":"Những quan điểm, nguyên tắc xây dựng lực lượng dự bị động viên?","opts":["Bảo đảm số lượng, chất lượng cao, xây dựng toàn diện nhưng có trọng tâm trọng điểm.","Phát huy sức mạnh tổng hợp cả hệ thống chính trị.","Phải đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam.","Cả 3 đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P1_G6_15","num":"15","q":"Xây dựng lực lượng dự bị động viên phải phát huy sức mạnh tổng hợp của...?","opts":["Mặt trận dân tộc thống nhất.","Khối liên minh công nông và trí thức.","Hệ thống chính trị.","Cả Hệ thống chính trị và Khối đại đoàn kết toàn dân."],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G6_16","num":"16","q":"Ngày truyền thống của lực lượng dân quân tự vệ?","opts":["26/3","27/3","28/3","29/3"],"ans":2,"note":"","lockOpts":false},{"uid":"P1_G6_17","num":"17","q":"Ai lãnh đạo lực lượng dân quân, tự vệ?","opts":["Đảng bộ các cấp.","Giám đốc các doanh nghiệp, thủ trưởng các cơ quan.","Chỉ huy quân sự các cấp.","Chủ tịch Ủy ban nhân dân các cấp."],"ans":0,"note":"","lockOpts":false},{"uid":"P1_G6_18","num":"18","q":"Trong chống chiến tranh công nghệ cao, dân quân, tự vệ có vai trò gì không?","opts":["Không còn tác dụng gì.","Càng quan trọng hơn.","Để răn đe địch.","Vẫn như trước."],"ans":1,"note":"","lockOpts":false},{"uid":"P1_G6_19","num":"19","q":"Ngày truyền thống của Quân đội nhân dân Việt Nam...?","opts":["19/12","20/12","21/12","22/12"],"ans":3,"note":"","lockOpts":false},{"uid":"P1_G6_20","num":"20","q":"Việt Nam quyết định Ngày hội Quốc phòng toàn dân là...?","opts":["22/12/1988","22/12/1989","22/12/1990","22/12/1991"],"ans":1,"note":"","lockOpts":false}]}]},{"id":"part2","name":"Phần 2: Ngân hàng câu hỏi Học phần 1 (Câu 1 – 104)","shortName":"Phần 2 (104 câu)","groups":[{"title":"NHÓM 1: ĐỐI TƯỢNG, NHIỆM VỤ, PHƯƠNG PHÁP NGHIÊN CỨU MÔN HỌC GDQP-AN (CÂU 1 – 10)","questions":[{"uid":"P2_G1_1","num":"1","q":"Anh (Chị) cho biết vị trí môn học giáo dục quốc phòng và an ninh là:","opts":["Là môn học điều kiện thuộc khối các môn học chung trong chương trình đào tạo trung cấp, cao đẳng","Là môn học bắt buộc thuộc khối các môn học chung trong chương trình đào tạo trung cấp, cao đẳng","Là môn học điều kiện, bắt buộc thuộc khối các môn học chung trong chương trình đào tạo trung cấp, cao đẳng","Cả 3 đáp án trên"],"ans":2,"note":"","lockOpts":true},{"uid":"P2_G1_2","num":"2","q":"Anh (Chị) cho biết đối tượng nghiên cứu của môn học giáo dục quốc phòng - an ninh là gì?","opts":["Nghiên cứu về quan điểm cơ bản có tính lý luận của Đảng về đường lối quân sự","Nghiên cứu xây dựng thế trận quốc phòng toàn dân gắn với thế trận an ninh nhân dân, xây dựng lực lượng vũ trang nhân dân","Nghiên cứu kiến thức cơ bản về phòng thủ dân sự, rèn luyện kỹ năng quân sự, sẵn sàng tham gia bảo vệ Tổ quốc","Cả 3 đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G1_3","num":"3","q":"Anh (Chị) cho biết quá trình nghiên cứu, phát triển giáo dục quốc phòng, an ninh phải nắm vững và vận dụng đúng đắn các quan điểm tiếp cận khoa học nào?","opts":["Quan điểm hệ thống, quan điểm lịch sử, logic, quan điểm thực tiễn","Quan điểm khách quan, quan điểm lịch sử, logic, quan điểm thực tiễn.","Quan điểm khách quan, toàn diện, quan điểm lịch sử, logic, quan điểm thực tiễn.","Cả 3 đáp án trên đều sai."],"ans":0,"note":"","lockOpts":true},{"uid":"P2_G1_4","num":"4","q":"Anh (Chị) cho biết cơ sở phương pháp luận chung nhất của việc nghiên cứu giáo dục quốc phòng - an ninh là gì?","opts":["Lý luận chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh","Lý luận chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh, đường lối, quan điểm của Đảng ta","Học thuyết Mác - Lênin và tư tưởng Hồ Chí Minh","Tư tưởng Mác - Lênin và Chủ tịch Hồ Chí Minh."],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G1_5","num":"5","q":"Anh (Chị) cho biết trong nghiên cứu xây dựng, phát triển nội dung giáo dục quốc phòng - an ninh với tư cách là một bộ môn khoa học cần chú ý sử dụng kết hợp mấy phương pháp nghiên cứu?","opts":["2","3","4","5"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G1_6","num":"6","q":"Anh (Chị) điền cụm từ thích hợp vào đáp án đúng?","opts":["Môn học Giáo dục quốc phòng - an ninh nhằm giúp sinh viên thực hiện mục tiêu \"hoàn thiện và bồi dưỡng nhân cách, nhân cách của công dân, đáp ứng yêu cầu của sự nghiệp xây dựng và bảo vệ Tổ quốc\"","Môn học Giáo dục quốc phòng - an ninh nhằm giúp sinh viên thực hiện mục tiêu \"hình thành và bồi dưỡng nhân cách, đạo đức của công dân, đáp ứng yêu cầu của sự nghiệp cách mạng\"","Môn học Giáo dục quốc phòng - an ninh nhằm giúp sinh viên thực hiện mục tiêu \"hình thành và bồi dưỡng nhân cách, năng lực của công dân, đáp ứng yêu cầu của sự nghiệp đổi mới, CNH, HĐH đất nước\"","Môn học Giáo dục quốc phòng - an ninh nhằm giúp sinh viên thực hiện mục tiêu \"hình thành và bồi dưỡng nhân cách, phẩm chất và năng lực của công dân, đáp ứng yêu cầu của sự nghiệp xây dựng và bảo vệ Tổ quốc\""],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G1_7","num":"7","q":"Anh (Chị) cho biết nội dung chương trình môn học Giáo dục quốc phòng - an ninh theo Thông tư số 05/2020/TT-BGDĐT ngày 18/03/2020 cho sinh viên gồm có mấy học phần?","opts":["3","4","5","6"],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G1_8","num":"8","q":"Anh (Chị) cho biết chương trình Giáo dục quốc phòng - an ninh trình độ trung cấp, cao đẳng ban hành theo Thông tư nào hiện nay?","opts":["Thông tư số 29/2012/TT-BGDĐT ngày 12-9-2012 của Bộ trưởng Bộ Giáo dục và Đào tạo","Thông tư số 30/2012/TT-BGDĐT ngày 12-9-2012 của Bộ trưởng Bộ Giáo dục và Đào tạo","Thông tư số 31/2012/TT-BGDĐT ngày 12-9-2012 của Bộ trưởng Bộ Giáo dục và Đào tạo","Thông tư số 05/2020/TT-BGDĐT ngày 18-03-2020 của Bộ trưởng Bộ Giáo dục - Đào tạo"],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G1_9","num":"9","q":"Anh (Chị) cho biết điều kiện nào để sinh viên được dự thi kết thúc học phần?","opts":["Sinh viên có đủ số lần kiểm tra đạt từ 5 điểm trở lên và chấp hành nghiêm kỷ luật của Nhà trường","Sinh viên có đủ số lần kiểm tra, mỗi lần kiểm tra đạt từ 5 điểm trở lên và có đủ 80% thời gian có mặt trên lớp sẽ được dự thi kết thúc học phần lần thứ nhất","Mỗi lần kiểm tra đạt từ 5 điểm trở lên và chấp hành nghiêm kỷ luật của Nhà trường","Có đủ 80% thời gian có mặt trên lớp và chấp hành nghiêm kỷ luật của Nhà trường"],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G1_10","num":"10","q":"Anh (Chị) cho biết sau khi học xong môn học giáo dục quốc phòng - an ninh người học cần đạt được về kiến thức là gì?","opts":["Trình bày được những nội dung cơ bản về chiến lược \"Diễn biến hòa bình\", bạo loạn lật đổ của các thế lực thù địch đối với Việt Nam; xây dựng lực lượng dân quân tự vệ, dự bị động viên, xây dựng và bảo vệ chủ quyền lãnh thổ, biên giới quốc gia","Trình bày được một số nội dung cơ bản về dân tộc và tôn giáo, phòng chống tội phạm và tệ nạn xã hội, đường lối quan điểm của Đảng, chính sách, pháp luật của Nhà nước về bảo vệ an ninh chính trị, kinh tế, văn hóa, tư tưởng, xây dựng lực lượng vũ trang nhân dân Việt Nam","Trình bày được một số nội dung cơ bản về đội ngũ đơn vị cấp tiểu đội, trung đội, tác dụng, tính năng, cấu tạo và cách thức sử dụng của một số loại vũ khí bộ binh thông thường, kỹ thuật cấp cứu chuyển thương, đường lối chủ trương của Đảng và Nhà nước về kết hợp phát triển kinh tế - xã hội với tăng cường, củng cố QP và AN","Cả 3 đáp án trên"],"ans":3,"note":"","lockOpts":true}]},{"title":"NHÓM 2: XÂY DỰNG NỀN QUỐC PHÒNG TOÀN DÂN, AN NINH NHÂN DÂN (CÂU 11 – 39)","questions":[{"uid":"P2_G2_11","num":"11","q":"Anh (Chị) cho biết nền quốc phòng toàn dân là gì?","opts":["Là sức mạnh quốc phòng của đất nước được xây dựng trên nền tảng nhân lực, vật lực, tinh thần mang tính chất toàn dân, toàn diện, độc lập, tự chủ, tự cường","Là sức mạnh quốc phòng của đất nước được xây dựng trên nền tảng nhân lực, vật lực mang tính chất toàn dân, toàn diện, độc lập, tự chủ, tự cường","Là sức mạnh quốc phòng của đất nước được xây dựng trên nền tảng tinh thần mang tính chất toàn dân, toàn diện, độc lập, tự chủ, tự cường","Cả 3 đáp án trên đều sai."],"ans":0,"note":"","lockOpts":true},{"uid":"P2_G2_12","num":"12","q":"Anh (Chị) cho biết An ninh nhân dân là gì?","opts":["Là sự nghiệp của toàn dân, do nhân dân tiến hành, lực lượng an ninh nhân dân (công an nhân dân) làm nòng cốt dưới sự lãnh đạo của Đảng và sự quản lý của Nhà nước.","Kết hợp phong trào toàn dân bảo vệ an ninh Tổ quốc với các biện pháp nghiệp vụ của lực lượng chuyên trách, nhằm đập tan mọi âm mưu và hành động xâm phạm an ninh quốc gia và trật tự an toàn xã hội, cùng với quốc phòng toàn dân bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa.","Là bộ phận của lực lượng vũ trang Việt Nam có vai trò nòng cốt trong sự nghiệp bảo vệ an ninh quốc gia, có nhiệm vụ đấu tranh làm thất bại mọi âm mưu hoạt động xâm phạm an ninh quốc gia, bảo vệ chế độ xã hội chủ nghĩa, bảo vệ Đảng, chính quyền, các lực lượng vũ trang và nhân dân","Cả 3 đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G2_13","num":"13","q":"Anh (Chị) cho biết xây dựng nền quốc phòng toàn dân, an ninh nhân dân có vị trí như thế nào trong sự nghiệp xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa?","opts":["Quan trọng","Quan trọng, trung tâm","Quan trọng, then chốt.","Cả 3 đáp án trên đều sai."],"ans":2,"note":"","lockOpts":true},{"uid":"P2_G2_14","num":"14","q":"Anh (Chị) cho biết củng cố quốc phòng, an ninh, bảo vệ Tổ quốc là nhiệm vụ gì của Đảng, Nhà nước và Nhân dân ta?","opts":["Trọng yếu","Cơ bản, lâu dài","Trọng yếu, thường xuyên","Cả A và B đều đúng"],"ans":2,"note":"","lockOpts":true},{"uid":"P2_G2_15","num":"15","q":"Anh (Chị) cho biết nền quốc phòng toàn dân, an ninh nhân dân của ta có những đặc trưng gì?","opts":["Nền quốc phòng toàn dân, an ninh nhân dân chỉ có mục đích duy nhất là tự vệ chính đáng. Đó là nền quốc phòng, an ninh vì dân, của dân và do toàn thể nhân dân tiến hành","Nền quốc phòng toàn dân, an ninh nhân dân chỉ có mục đích duy nhất là tự vệ chính đáng. Đó là nền quốc phòng, an ninh có sức mạnh tổng hợp do nhiều yếu tố tạo thành","Đó là nền quốc phòng, an ninh vì dân, của dân và do toàn thể nhân dân tiến hành. Đó là nền quốc phòng, an ninh có sức mạnh tổng hợp do nhiều yếu tố tạo thành. Nền quốc phòng, an ninh nhân dân được xây dựng toàn diện và từng bước hiện đại","Nền quốc phòng toàn dân, an ninh nhân dân chỉ có mục đích duy nhất là tự vệ chính đáng. Đó là nền quốc phòng, an ninh có sức mạnh tổng hợp do nhiều yếu tố tạo thành. Đó là nền quốc phòng, an ninh vì dân, của dân và do toàn thể nhân dân tiến hành. Nền quốc phòng, an ninh nhân dân được xây dựng toàn diện và từng bước hiện đại"],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G2_16","num":"16","q":"Anh (Chị) cho biết mục đích duy nhất của nền quốc phòng toàn dân, an ninh nhân dân là gì?","opts":["Tự vệ chính đáng","Đánh bại mọi kẻ thù xâm lược.","Bảo vệ toàn dân","Cả 3 đáp án trên"],"ans":0,"note":"","lockOpts":true},{"uid":"P2_G2_17","num":"17","q":"Anh (Chị) cho biết sức mạnh tổng hợp của nền quốc phòng toàn dân, an ninh nhân dân do những yếu tố nào tạo thành?","opts":["Yếu tố chính trị.","Yếu tố kinh tế","Yếu tố văn hóa tư tưởng, khoa học, quân sự","Cả 3 đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G2_18","num":"18","q":"Anh (Chị) cho biết xây dựng nền quốc phòng, an ninh toàn diện phải đi đôi với xây dựng nền quốc phòng, an ninh hiện đại là yêu cầu như thế nào?","opts":["Thường xuyên, liên tục","Tất yếu khách quan","Cơ bản, thiết thực","Mang tính thời gian"],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G2_19","num":"19","q":"Anh (Chị) cho biết mục đích xây dựng nền quốc phòng toàn dân, an ninh nhân dân vững mạnh hiện nay?","opts":["Tạo sức mạnh tổng hợp của đất nước cả về chính trị, quân sự, an ninh để giữ vững hòa bình, ổn định, đẩy lùi, ngăn chặn nguy cơ chiến tranh, sẵn sàng đánh thắng chiến tranh xâm lược dưới mọi hình thức và quy mô.","Tạo sức mạnh tổng hợp của đất nước cả về chính trị, quân sự, an ninh, kinh tế, văn hóa, xã hội, khoa học, công nghệ để giữ vững hòa bình, ổn định, đẩy lùi, ngăn chặn nguy cơ chiến tranh, sẵn sàng đánh thắng chiến tranh xâm lược dưới mọi hình thức và quy mô. Đồng thời, tạo thế chủ động cho sự nghiệp xây dựng và bảo vệ Tổ quốc.","Tạo sức mạnh tổng hợp của đất nước cả về chính trị, quân sự, an ninh, kinh tế để giữ vững hòa bình, ổn định, đẩy lùi, ngăn chặn nguy cơ chiến tranh, sẵn sàng đánh thắng chiến tranh xâm lược dưới mọi hình thức và quy mô. Đồng thời, tạo thế chủ động cho sự nghiệp xây dựng và bảo vệ Tổ quốc.","Tạo sức mạnh tổng hợp của đất nước cả về chính trị, quân sự, an ninh, kinh tế, văn hóa, xã hội, khoa học, công nghệ để giữ vững hòa bình, ổn định, đẩy lùi, ngăn chặn nguy cơ chiến tranh, sẵn sàng đánh thắng chiến tranh xâm lược dưới mọi hình thức và quy mô."],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G2_20","num":"20","q":"Anh (Chị) cho biết nội dung bảo vệ vững chắc độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ là gì?","opts":["Bảo vệ chủ quyền mọi vùng đất, vùng trời, vùng biển, hải đảo, biên giới và sự thiêng liêng của Tổ quốc, kiên quyết đập tan mọi âm mưu và hành động xâm phạm chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc.","Bảo vệ mục tiêu, con đường đi lên chủ nghĩa xã hội.","Kiên quyết đấu tranh chống lại và làm vô hiệu hóa mọi âm mưu và hành động phá hoại của các thế lực phản động ở trong nước và thế giới đi ngược lại mục tiêu, nguyện vọng của nhân dân.","Cả 3 đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G2_21","num":"21","q":"Anh (Chị) cho biết nội dung bảo vệ Đảng, Nhà nước, nhân dân và chế độ xã hội chủ nghĩa là gì?","opts":["Bảo vệ nền tảng tư tưởng chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh, Cương lĩnh, đường lối, nguyên tắc, Điều lệ Đảng. Bảo vệ Hiến pháp, pháp luật, chính sách của Nhà nước.","Bảo vệ các tổ chức Đảng, chính quyền, đoàn thể chính trị xã hội. Bảo vệ tính mạng, tài sản, quyền làm chủ của nhân dân.","Kiên định với mục tiêu độc lập dân tộc gắn liền với chủ nghĩa xã hội mà Đảng, Bác Hồ và nhân dân ta đã lựa chọn.","Cả 3 đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G2_22","num":"22","q":"Anh (Chị) cho biết nội dung cơ bản bảo vệ lợi ích quốc gia dân tộc là gì?","opts":["Bảo vệ vị thế, uy tín, quyền bình đẳng của nước ta trên trường quốc tế. Bảo vệ lợi ích quốc gia dân tộc trên tất cả các lĩnh vực và trong tất cả các mối quan hệ quốc tế. Kiên quyết đấu tranh không khoan nhượng với tất cả những lực lượng và những hành động làm tổn hại đến lợi ích quốc gia dân tộc.","Bảo vệ vị thế, uy tín, quyền bình đẳng của nước ta trên trường quốc tế. Bảo vệ lợi ích quốc gia dân tộc trên tất cả các lĩnh vực và trong tất cả các mối quan hệ quốc tế. Bảo vệ các tổ chức Đảng, chính quyền, đoàn thể chính trị xã hội. Bảo vệ tính mạng, tài sản, quyền làm chủ của nhân dân.","Bảo vệ các tổ chức Đảng, chính quyền, đoàn thể chính trị xã hội. Bảo vệ tính mạng, tài sản, quyền làm chủ của nhân dân. Kiên quyết đấu tranh không khoan nhượng với tất cả những lực lượng và những hành động làm tổn hại đến lợi ích quốc gia dân tộc.","Cả 3 đáp án trên."],"ans":0,"note":"","lockOpts":true},{"uid":"P2_G2_23","num":"23","q":"Anh (Chị) cho biết nội dung bảo vệ nền văn hóa tiên tiến đậm đà bản sắc dân tộc là gì?","opts":["Là giữ gìn, phát huy các di sản văn hóa, các giá trị văn học, nghệ thuật, thuần phong, mỹ tục.","Là giữ gìn, phát huy tiếng nói, chữ viết của các dân tộc.","Là giữ gìn, phát huy các di sản văn hóa, các giá trị văn học, nghệ thuật, thuần phong, mỹ tục, đồng thời làm phong phú thêm truyền thống, bản sắc văn hóa tốt đẹp của dân tộc ta.","Cả 3 đáp án trên."],"ans":2,"note":"","lockOpts":true},{"uid":"P2_G2_24","num":"24","q":"Anh (Chị) cho biết nội dung giữ vững ổn định chính trị để phát triển đất nước theo định hướng xã hội chủ nghĩa là gì?","opts":["Phải bảo vệ, giữ vững môi trường ổn định chính trị lâu dài từ bên trong để phát triển kinh tế - xã hội.","Xử lý nghiêm minh, kiên quyết với những người cố tình chống đối, đi ngược lại lợi ích quốc gia dân tộc.","Không để xảy ra bạo loạn chính trị và \"tự diễn biến\".","Cả 3 đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G2_25","num":"25","q":"Anh (Chị) cho biết nhiệm vụ xây dựng nền quốc phòng toàn dân, an ninh nhân dân vững mạnh hiện nay là gì?","opts":["Xây dựng lực lượng quốc phòng, an ninh đáp ứng yêu cầu bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa. Đồng thời, là xây dựng lực lượng chính trị và lực lượng vũ trang nhân dân đáp ứng yêu cầu của quốc phòng an ninh, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.","Xây dựng lực lượng quốc phòng, an ninh đáp ứng yêu cầu bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa. Đồng thời, xây dựng lực lượng chính trị đáp ứng yêu cầu của quốc phòng an ninh, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.","Xây dựng lực lượng quốc phòng, an ninh là xây dựng lực lượng chính trị và lực lượng vũ trang nhân dân đáp ứng yêu cầu của quốc phòng an ninh, bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa.","Xây dựng lực lượng quốc phòng, an ninh đáp ứng yêu cầu bảo vệ vững chắc Tổ quốc Việt Nam xã hội chủ nghĩa."],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G2_26","num":"26","q":"Anh (Chị) cho biết lực lượng quốc phòng, an ninh là những lực lượng nào?","opts":["Là lực lượng Quân đội và Công an nhân dân.","Những con người, tổ chức và những cơ sở vật chất, tài chính đáp ứng yêu cầu của quốc phòng, an ninh.","Là lực lượng của toàn dân, không phân biệt.","Những con người, tổ chức phục vụ yêu cầu quốc phòng, an ninh."],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G2_27","num":"27","q":"Anh (Chị) cho biết nội dung cơ bản xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?","opts":["Xây dựng tiềm lực chính trị, tinh thần và tiềm lực kinh tế, khoa học công nghệ","Xây dựng tiềm lực chính trị, tinh thần, tiềm lực kinh tế và tiềm lực quân sự, an ninh.","Xây dựng tiềm lực chính trị, tinh thần, kinh tế, quân sự, an ninh và tiềm lực khoa học, công nghệ","Xây dựng tiềm lực chính trị, tinh thần, tiềm lực quân sự, an ninh và tiềm lực khoa học, công nghệ."],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G2_28","num":"28","q":"Anh (Chị) cho biết khái niệm tiềm lực chính trị, tinh thần trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?","opts":["Là khả năng về chính trị, tinh thần có thể huy động tạo nên sức mạnh để thực hiện nhiệm vụ quốc phòng, an ninh.","Là khả năng về chính trị, tinh thần sẵn có tạo nên sức mạnh để thực hiện nhiệm vụ quốc phòng, an ninh.","Là khả năng về chính trị, tinh thần, quân sự sẵn có tạo nên sức mạnh để thực hiện nhiệm vụ quốc phòng, an ninh.","Là khả năng về chính trị, tinh thần, quân sự và vũ khí trang bị có thể huy động tạo nên sức mạnh để thực hiện nhiệm vụ quốc phòng, an ninh."],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G2_29","num":"29","q":"Anh (Chị) cho biết nội dung xây dựng tiềm lực chính trị, tinh thần của nền quốc phòng toàn dân, an ninh nhân dân là gì?","opts":["Xây dựng tình yêu quê hương đất nước, niềm tin đối với sự lãnh đạo của Đảng, quản lý của nhà nước, đối với chế độ xã hội chủ nghĩa.","Xây dựng hệ thống chính trị trong sạch vững mạnh, phát huy quyền làm chủ của nhân dân.","Xây dựng khối đại đoàn kết toàn dân, nâng cao cảnh giác cách mạng, giữ vững ổn định chính trị, trật tự an toàn xã hội.","Cả 3 đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G2_30","num":"30","q":"Anh (Chị) cho biết khái niệm xây dựng tiềm lực kinh tế trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?","opts":["Là khả năng về kinh tế của đất nước có thể khai thác nhằm phục vụ cho quốc phòng, an ninh","Là khả năng về kinh tế của đất nước có thể khai thác, huy động nhằm phục vụ cho quốc phòng, an ninh","Là khả năng về kinh tế của đất nước sẵn có phục vụ cho quốc phòng, an ninh","Cả 3 đáp án trên."],"ans":1,"note":"","lockOpts":true},{"uid":"P2_G2_31","num":"31","q":"Anh (Chị) cho biết nội dung xây dựng tiềm lực kinh tế trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?","opts":["Đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước, xây dựng nền kinh tế độc lập, tự chủ. Kết hợp chặt chẽ phát triển kinh tế - xã hội với tăng cường QP-AN, phát triển công nghiệp quốc phòng, trang bị kỹ thuật hiện đại cho Quân đội và Công an.","Kết hợp xây dựng hạ tầng cơ sở kinh tế với cơ sở hạ tầng quốc phòng, không ngừng cải thiện đời sống vật chất, tinh thần cho các lực lượng vũ trang nhân dân.","Có kế hoạch chuyển sản xuất từ thời bình sang thời chiến và duy trì sự phát triển của nền kinh tế","Cả 3 đáp án trên."],"ans":2,"note":"","lockOpts":true},{"uid":"P2_G2_32","num":"32","q":"Anh (Chị) cho biết nội dung xây dựng tiềm lực khoa học, công nghệ trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?","opts":["Huy động tổng lực các khoa học, công nghệ quốc gia, trong đó khoa học quân sự, an ninh làm nòng cốt để nghiên cứu các vấn đề về quân sự, an ninh, về sửa chữa, cải tiến, sản xuất các loại vũ khí trang bị. Thực hiện tốt công tác đào tạo, bồi dưỡng, sử dụng có hiệu quả đội ngũ cán bộ khoa học kỹ thuật.","Phối hợp giữa các ngành KH-CN trong và ngoài quân đội nghiên cứu các vấn đề về chiến lược BVTQ, xây dựng LLVT, phát triển công nghiệp quốc phòng, khoa học quân sự Việt Nam trong điều kiện chiến tranh công nghệ cao.","Ứng dụng, cải tiến, bảo quản, thiết kế chế tạo các loại vũ khí, phương tiện kỹ thuật quân sự theo hướng ngày càng hiện đại phù hợp với đối tượng tác chiến, địa hình thời tiết và cách đánh của chiến tranh nhân dân Việt Nam. Nghiên cứu phòng, chống các thủ đoạn sử dụng KH-CN phá hoại của địch phá hoại ta.","Cả 3 đáp án trên."],"ans":0,"note":"","lockOpts":true},{"uid":"P2_G2_33","num":"33","q":"Anh (Chị) cho biết nội dung xây dựng tiềm lực quân sự, an ninh trong xây dựng tiềm lực quốc phòng, an ninh ngày càng vững mạnh là gì?","opts":["Xây dựng lực lượng vũ trang nhân dân vững mạnh toàn diện. Gắn quá trình công nghiệp hóa, hiện đại hóa đất nước với quá trình tăng cường vũ khí trang bị cho các lực lượng vũ trang nhân dân","Xây dựng đội ngũ cán bộ trong lực lượng vũ trang nhân dân đáp ứng yêu cầu nhiệm vụ bảo vệ Tổ quốc trong tình hình mới. Bố trí lực lượng luôn đáp ứng yêu cầu chuẩn bị cho đất nước về mọi mặt, sẵn sàng động viên thời chiến. Tăng cường nghiên cứu khoa học quân sự, nghệ thuật quân sự trong chiến tranh nhân dân bảo vệ Tổ quốc hiện nay và nâng cao chất lượng giáo dục quốc phòng","Cả A và B đều đúng","Cả A và B đều sai"],"ans":2,"note":"","lockOpts":true},{"uid":"P2_G2_34","num":"34","q":"Anh (Chị) cho biết nội dung xây dựng thế trận quốc phòng toàn dân, an ninh nhân dân vững chắc là gì?","opts":["Phân vùng chiến lược về quốc phòng, an ninh kết hợp với vùng kinh tế trên cơ sở quy hoạch các vùng dân cư theo nguyên tắc bảo vệ đi đôi với xây dựng đất nước","Xây dựng hậu phương tạo chỗ dựa vững chắc cho thế trận quốc phòng, an ninh. Xây dựng khu vực phòng thủ tỉnh (thành phố) tạo nền tảng của thế trận quốc phòng toàn dân, an ninh nhân dân.","Triển khai các lực lượng trong thế trận, tổ chức phòng thủ dân sự kết hợp cải tạo địa hình với xây dựng hạ tầng và các công trình quốc phòng, an ninh.","Cả 3 đáp án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G2_35","num":"35","q":"Anh (Chị) cho biết biện pháp chính xây dựng nền quốc phòng toàn dân, an ninh nhân dân hiện nay là gì?","opts":["Thường xuyên thực hiện giáo dục quốc phòng - an ninh","Tăng cường đầu tư, xây dựng các trung tâm giáo dục quốc phòng - an ninh trong cả nước","Tăng cường giáo dục lòng yêu nước cho sinh viên trong xây dựng nền quốc phòng toàn dân, an ninh nhân dân.","Cả 3 đáp án trên."],"ans":0,"note":"","lockOpts":true},{"uid":"P2_G2_36","num":"36","q":"Anh (Chị) cho biết biện pháp chính xây dựng nền quốc phòng toàn dân, an ninh nhân dân hiện nay là gì?","opts":["Thường xuyên tổ chức bồi dưỡng cho lực lượng làm công tác giáo dục quốc phòng - an ninh","Tăng cường sự lãnh đạo của Đảng, sự quản lý của Nhà nước, trách nhiệm triển khai thực hiện của các cơ quan, tổ chức và nhân dân đối với xây dựng nền quốc phòng toàn dân, an ninh nhân dân.","Tổ chức tuyên truyền, phổ biến pháp luật, luật an ninh quốc gia, an ninh mạng cho toàn dân.","Cả 3 đáp án trên."],"ans":1,"note":"","lockOpts":true},{"uid":"P2_G2_37","num":"37","q":"Anh (Chị) cho biết biện pháp chính xây dựng nền quốc phòng toàn dân, an ninh nhân dân hiện nay là gì?","opts":["Thường xuyên quán triệt một số quan điểm cơ bản của Chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh về chiến tranh, quân đội, BVTQ, quan điểm, tư tưởng cơ bản của Đảng, Nhà nước về xây dựng nền QPTD, ANND, xây dựng LLVTND, tiến hành CTND BVTQ XHCN... và những kiến thức quốc phòng, quân sự cần thiết.","Tăng cường đầu tư xây dựng, trang bị vũ khí hiện đại cho lực lượng Quân đội và Công an nhân dân","Nâng cao ý thức, trách nhiệm công dân cho sinh viên trong xây dựng nền quốc phòng toàn dân, an ninh nhân dân","Cả 3 đáp án trên."],"ans":2,"note":"","lockOpts":true},{"uid":"P2_G2_38","num":"38","q":"Anh (Chị) cho biết xây dựng nền quốc phòng toàn dân, an ninh nhân dân là trách nhiệm của ai?","opts":["Toàn dân","Quân đội nhân dân","Công an nhân dân","Hệ thống Chính trị"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G2_39","num":"39","q":"Anh (Chị) cho biết văn bản nào sau đây đề cập đến vấn đề giáo dục quốc phòng - an ninh?","opts":["Chỉ thị 12-CT/TW ngày 03/5/2007 của Bộ Chính trị và Nghị định 116/2007/NĐ-CP ngày 10/7/2007 của Thủ tướng Chính phủ.","Chỉ thị 13-CT/TW ngày 03/5/2007 của Bộ Chính trị và Nghị định 116/2007/NĐ-CP ngày 10/7/2007 của Thủ tướng Chính phủ.","Chỉ thị 12-CT/TW ngày 03/5/2007 của Bộ Chính trị và Nghị định 118/2007/NĐ-CP ngày 10/7/2007 của Thủ tướng Chính phủ.","Chỉ thị 12-CT/TW ngày 03/5/2017 của Bộ Chính trị và Nghị định 118/2017/NĐ-CP ngày 10/7/2017 của Thủ tướng Chính phủ."],"ans":0,"note":"","lockOpts":false}]},{"title":"NHÓM 3: XÂY DỰNG PHONG TRÀO TOÀN DÂN BẢO VỆ AN NINH TỔ QUỐC (CÂU 40 – 64)","questions":[{"uid":"P2_G3_40","num":"40","q":"Nội dung cơ bản, quan trọng hàng đầu của phong trào toàn dân bảo vệ an ninh Tổ quốc nhằm là gì?","opts":["Vận động toàn dân tham gia chương trình phòng chống tội phạm","Giáo dục cảnh giác cách mạng, truyền thống yêu nước, đấu tranh với kẻ thù","Nâng cao nhận thức cho nhân dân về âm mưu, thủ đoạn của kẻ thù","Vận động nhân dân chấp hành và tham gia giữ gìn trật tự xã hội"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_41","num":"41","q":"Quan điểm của Đảng ta về quần chúng nhân dân trong bảo vệ an ninh Tổ quốc là gì?","opts":["Là lực lượng cách mạng đông đảo","Nền tảng của đất nước, gốc rễ của dân tộc","Động lực cho sự phát triển của xã hội","Cả 3 phương án"],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G3_42","num":"42","q":"Theo quan điểm của Đảng ta, tầng lớp nào là động lực chính để thúc đẩy sự thay đổi và phát triển của xã hội?","opts":["Quần chúng nhân dân","Giai cấp công nông","Tầng lớp trí thức","Các thành phần kinh tế"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_43","num":"43","q":"Vai trò của quần chúng nhân dân trong bảo vệ an ninh Tổ quốc là:","opts":["Phát hiện, quản lý, giáo dục đối tượng phạm tội để thu hẹp tội phạm","Phát hiện khắc phục sơ hở, thiếu sót mà địch và tội phạm hay lợi dụng","Tham gia bảo vệ an ninh trật tự, giúp cơ quan chuyên trách hoàn thành tốt nhiệm vụ","Cả 3 phương án"],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G3_44","num":"44","q":"Phong trào toàn dân bảo vệ an ninh Tổ quốc hoạt động trên hình thức nào?","opts":["Tự giác có tổ chức","Tự phát có sự tham gia của chuyên môn","Tự phát có tổ chức","Tự giác có sự tham gia của CAND"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_45","num":"45","q":"Nhiệm vụ của phong trào toàn dân bảo vệ ANTQ:","opts":["Phòng ngừa, phát hiện, đấu tranh tội phạm","Giáo dục quản lý đối tượng phạm tội","Giải quyết các mâu thuẫn trên địa bàn","Duy trì các phong trào của Đảng, Nhà nước"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_46","num":"46","q":"Mục tiêu của phong trào toàn dân bảo vệ ANTQ là?","opts":["Bảo vệ an ninh chính trị, trật tự an toàn xã hội, tài sản nhà nước, tính mạng và tài sản của nhân dân","Bảo vệ ANCT, nền kinh tế, văn hóa, tính mạng, tài sản của nhân dân","Bảo vệ ANCT, quốc phòng an ninh, đối ngoại, đoàn kết dân tộc, tôn giáo","Bảo vệ ANCT, kinh tế, văn hóa, đại đoàn kết các dân tộc, các tôn giáo"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_47","num":"47","q":"Phong trào toàn dân bảo vệ ANTQ giữ vị trí như thế nào trong sự nghiệp cách mạng?","opts":["Quan trọng, không thể thiếu","Tiên phong, không thể thiếu","Trọng tâm, trọng điểm.","Là điều kiện để nhân dân làm chủ"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_48","num":"48","q":"Phong trào toàn dân bảo vệ ANTQ và các phong trào cách mạng khác của Đảng ở địa phương, đơn vị có quan hệ như thế nào?","opts":["Khăng khít, tác động hỗ trợ nhau","Mật thiết để xây dựng KT phát triển","Chặt chẽ, gắn bó nhau","Cùng vận động ND tham gia công tác XH"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_49","num":"49","q":"Phong trào toàn dân bảo vệ ANTQ có tác dụng với các phong trào khác của Đảng và địa phương như thế nào?","opts":["Là điều kiện phát triển các phong trào cách mạng, nhân dân","Là điều kiện thắng lợi cho phong trào đền ơn đáp nghĩa ở cơ sở","Là điều kiện thắng lợi cho phong trào xóa đói, giảm nghèo","Là điều kiện thắng lợi cho kinh tế, xã hội phát triển"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_50","num":"50","q":"Phong trào toàn dân BVANTQ giữ vị trí như thế nào trong sự nghiệp bảo vệ ANQG, giữ gìn TTATXH?","opts":["Chiến lược, là nền tảng cơ bản","Chiến lược quan trọng, là tiền đề cơ bản","Chiến lược, là điều kiện tiên quyết","Chiến lược, là điều kiện tiên quyết"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_51","num":"51","q":"Lực lượng nào giữ vai trò nòng cốt vận động, hướng dẫn quần chúng nhân dân thực hiện phong trào toàn dân bảo vệ an ninh Tổ quốc?","opts":["Công an nhân dân","Lực lượng vũ trang nhân dân","Quân đội nhân dân","Lực lượng vũ trang và DQTV"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_52","num":"52","q":"Phong trào toàn dân bảo vệ ANTQ có vai trò quan trọng như thế nào tác động đến việc nâng cao ý thức tự giác của đại bộ phận quần chúng nhân dân?","opts":["Là động lực quan trọng","Là hoạt động quan trọng","Sự hỗ trợ đắc lực tinh thần tự giác","Cổ vũ cho ý thức của quần chúng"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_53","num":"53","q":"Phong trào toàn dân bảo vệ ANTQ giúp lực lượng chức năng có điều kiện triển khai hiệu quả các mặt công tác nghiệp vụ thế nào?","opts":["Triển khai công tác sâu rộng","Triển khai đấu tranh rộng rãi","Thuận lợi vận động tuyên truyền","Thống nhất cao chuyên môn, nghiệp vụ"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_54","num":"54","q":"Hình thức hoạt động của phong trào toàn dân bảo vệ ANTQ có ý nghĩa, tác dụng như thế nào trong nhiệm vụ bảo vệ ANTT xã hội?","opts":["Tập hợp, thu hút, phát huy quyền làm chủ quần chúng bảo vệ ANTT","Tập hợp, thu hút, phát huy khả năng của quần chúng nhân dân bảo vệ ANTT","Tập hợp lực lượng phòng ngừa, phát hiện đấu tranh trấn áp tội phạm","Tạo thế chủ động phát huy quyền làm chủ quần chúng nhân dân bảo vệ ANTT"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_55","num":"55","q":"Mục đích của công tác xây dựng phong trào toàn dân bảo vệ ANTQ để làm gì?","opts":["Phát huy sức mạnh quần chúng bảo vệ an ninh chính trị, giữ gìn trật tự ATXH","Phòng ngừa, phát hiện và đấu tranh với âm mưu của kẻ thù","Phát huy quyền làm chủ của quần chúng nhân dân ở cơ sở","Vận động, hướng dẫn quần chúng nhân dân bảo vệ ANTT"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_56","num":"56","q":"Nhiệm vụ chủ yếu của phong trào bảo vệ ANTQ là gì?","opts":["Phòng ngừa, phát hiện, ngăn chặn, đấu tranh với tội phạm","Tập hợp lực lượng quần chúng tham gia bảo vệ ANTQ","Tạo điều kiện để quần chúng nhân dân thực hiện quyền làm chủ","Vận động quần chúng nhân dân tích cực tham gia các phong trào"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_57","num":"57","q":"Đặc điểm của phong trào toàn dân bảo vệ ANTQ là gì?","opts":["Phong trào gắn với phong trào khác của Đảng, việc thực hiện chính sách địa phương","Đối tượng tham gia đa dạng, liên quan đến nhiều người và mọi tầng lớp xã hội","Nội dung, hình thức, phương pháp phụ thuộc vào đặc điểm, tình hình địa phương","Tất cả các phương án"],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G3_58","num":"58","q":"Một trong những đặc điểm của phong trào toàn dân bảo vệ ANTQ là gì?","opts":["Đối tượng tham gia đa dạng, liên quan đến nhiều người và mọi tầng lớp xã hội","Sức mạnh và khả năng sáng tạo của quần chúng nhân dân là rất to lớn","Quần chúng nhân dân được tổ chức thành phong trào hoạt động cụ thể","Quần chúng tự giác tham gia phong trào nhiều hơn, trực tiếp và tốt hơn"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_59","num":"59","q":"Phong trào toàn dân bảo vệ ANTQ mang tính chất gì?","opts":["Tính xã hội sâu sắc","Tính chính trị ổn định","Tính kinh tế to lớn","Tính nhân dân, tính dân tộc"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_60","num":"60","q":"Phương pháp xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc bao gồm?","opts":["Nắm tình hình và xây dựng kế hoạch phát động phong trào toàn dân bảo vệ an ninh Tổ quốc","Tuyên truyền, giáo dục và hướng dẫn quần chúng nhân dân thực hiện nhiệm vụ bảo vệ an ninh - trật tự","Phối hợp chặt chẽ các lực lượng, các ngành, các cơ quan nhà nước, các tổ chức xã hội ở địa phương để tổ chức vận động toàn dân bảo vệ an ninh trật tự","Tất cả các phương án"],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G3_61","num":"61","q":"Yêu cầu trong công tác vận động phong trào bảo vệ ANTQ?","opts":["Trang bị kiến thức chính trị, pháp luật, cảnh giác trước âm mưu, thủ đoạn của tội phạm","Phổ biến cho quần chúng nhân dân biết rõ kế hoạch của phong trào","Tuyên truyền cho nhân dân tích cực tự giác tham gia phong trào BVANTQ","Tất cả các phương án"],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G3_62","num":"62","q":"Nội dung cơ bản hàng đầu trong công tác xây dựng phong trào toàn dân bảo vệ ANTQ là gì?","opts":["Giáo dục cảnh giác cách mạng, truyền thống","Xây dựng và mở rộng liên kết","Xây dựng Đảng, chính quyền, đoàn thể","Vận động toàn dân tự giác phòng chống tội phạm"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G3_63","num":"63","q":"Sức mạnh to lớn của quần chúng nhân dân trong nhiệm vụ bảo vệ ANTT ở địa phương sẽ được phát huy khi nào?","opts":["Quần chúng được tổ chức thành phong trào cụ thể","Cơ quan, đơn vị, địa phương, gia đình được ổn định","Nhân dân được tuyên truyền, vận động hướng dẫn","Các tổ chức Đảng, chính quyền, đoàn thể vững mạnh"],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G3_64","num":"64","q":"Để đề ra nội dung công tác thích hợp, hiệu quả trong phong trào toàn dân bảo vệ ANTQ cần căn cứ vào đâu?","opts":["Yêu cầu, nhiệm vụ phát triển kinh tế, bảo đảm QPAN ở cơ sở","Mục tiêu xây dựng kinh tế, phát triển xã hội đơn vị ở cơ sở","Vị trí vai trò công tác xây dựng phong trào toàn dân BVANTQ","Tính chất, đặc điểm của phong trào cách mạng ở địa phương"],"ans":0,"note":"","lockOpts":false}]},{"title":"NHÓM 4: BẢO VỆ AN NINH QUỐC GIA VÀ BẢO ĐẢM TRẬT TỰ, AN TOÀN XÃ HỘI (CÂU 65 – 84)","questions":[{"uid":"P2_G4_65","num":"65","q":"Anh (Chị) cho biết An ninh quốc gia là gì?","opts":["Là sự bất khả xâm phạm độc lập, chủ quyền, thống nhất toàn vẹn lãnh thổ của Tổ quốc.","Là sự ổn định, phát triển bền vững, sự bất khả xâm phạm độc lập, chủ quyền, thống nhất toàn vẹn lãnh thổ của Tổ quốc.","Là sự ổn định, phát triển bền vững của chế độ xã hội chủ nghĩa và Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, sự bất khả xâm phạm độc lập, chủ quyền, thống nhất toàn vẹn lãnh thổ của Tổ quốc.","Là sự ổn định, phát triển bền vững của chế độ xã hội chủ nghĩa và Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam."],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G4_66","num":"66","q":"Anh (Chị) cho biết bảo vệ an ninh quốc gia là gì?","opts":["Phòng ngừa và đấu tranh với các hoạt động xâm phạm an ninh quốc gia.","Phòng ngừa, phát hiện, ngăn chặn, đấu tranh làm thất bại các hoạt động xâm hại an ninh quốc gia.","Phát hiện, ngăn chặn đấu tranh với các hoạt động xâm phạm trật tự an toàn xã hội.","Phòng ngừa, phát hiện, ngăn chặn, đấu tranh về tội phạm KT và chức vụ"],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G4_67","num":"67","q":"Anh (Chị) cho biết những thuận lợi trong công tác bảo vệ an ninh quốc gia, giữ gìn trật tự an toàn xã hội là gì?","opts":["Tiềm lực và vị thế quốc tế của nước ta được tăng cường.","Đảng Cộng sản Việt Nam có bản lĩnh chính trị vững vàng, có kinh nghiệm và đường lối lãnh đạo đúng đắn.","Nhân dân Việt Nam có truyền thống yêu nước, đoàn kết, tin tưởng vào Đảng","Cả 3 phương án trên"],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G4_68","num":"68","q":"Anh (Chị) cho biết mục tiêu quan trọng về bảo vệ an ninh quốc gia là gì?","opts":["Là các cơ quan ban ngành từ trung ương đến địa phương","Là các công trình quan trọng về quốc phòng - an ninh","Là những đối tượng, địa điểm, công trình, cơ sở về chính trị, an ninh, quốc phòng, kinh tế...","Là các mục tiêu trọng điểm, các cơ sở về chính trị, quốc phòng, kinh tế, khoa học kỹ thuật văn hóa xã hội"],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G4_69","num":"69","q":"Anh (Chị) cho biết đâu là nhiệm vụ bảo vệ an ninh quốc gia?","opts":["Bảo vệ bí mật nhà nước và các mục tiêu quan trọng về an ninh quốc gia","Bảo vệ các công trình trọng điểm quốc gia trên đất liền, trên biển và trên lĩnh vực thông tin","Bảo vệ an ninh biên giới, phối hợp có hiệu quả hoạt động bảo vệ an ninh Quốc phòng với an ninh đối ngoại","Bảo vệ sự an nguy của đất nước và các mục tiêu quan trọng về an ninh của các địa phương, các bộ, ngành"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G4_70","num":"70","q":"Anh (Chị) cho biết nguyên tắc bảo vệ an ninh quốc gia?","opts":["Tuân thủ Hiến pháp, pháp luật, bảo đảm lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.","Đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam, sự quản lý thống nhất của Nhà nước, huy động sức mạnh tổng hợp của hệ thống chính trị và toàn dân tộc, lực lượng chuyên trách bảo vệ an ninh quốc gia làm nòng cốt.","Chủ động phòng ngừa, đấu tranh làm thất bại mọi âm mưu và hoạt động xâm phạm an ninh quốc gia.","Cả 3 phương án trên"],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G4_71","num":"71","q":"Anh (Chị) cho biết biện pháp bảo vệ an ninh quốc gia là gì?","opts":["Vận động quần chúng, pháp luật, ngoại giao, kinh tế, khoa học kỹ thuật, nghiệp vụ, vũ trang","Vận động quần chúng, pháp luật, ngoại giao, kinh tế, khoa học kỹ thuật, nghệ thuật quân sự, vũ trang","Vận động quần chúng, pháp luật, ngoại giao, kinh tế, kỹ thuật hình sự, gián điệp, vũ trang","Vận động quần chúng, pháp luật, ngoại giao, an ninh tư tưởng văn hóa, nghiệp vụ, vũ trang."],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G4_72","num":"72","q":"Anh (Chị) cho biết lực lượng chuyên trách bảo vệ an ninh quốc gia là gì?","opts":["Quân đội, công an, dân quân tự vệ và bộ đội biên phòng","Quân đội, công an, bộ đội biên phòng và cảnh sát biển","Quân đội, công an, lực lượng dự bị động viên và cảnh sát biển","Quân đội, công an, bộ đội biên phòng và lực lượng an ninh quốc gia"],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G4_73","num":"73","q":"Anh (Chị) cho biết nội dung bảo vệ an ninh quốc gia là gì?","opts":["Bảo vệ an ninh chính trị nội bộ","Bảo vệ đội ngũ cán bộ các nhà khoa học","Bảo vệ vững chắc chủ quyền quốc gia","Bảo vệ bản sắc văn hóa dân tộc."],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G4_74","num":"74","q":"Anh (Chị) cho biết đối tượng đấu tranh trong công tác bảo vệ an ninh quốc gia là gì?","opts":["Gián điệp, phản động","Các tổ chức phản động ở nước ngoài","Bọn lợi dụng dân tộc, tôn giáo và bọn cơ hội bất mãn","Cả 3 phương án trên"],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G4_75","num":"75","q":"Anh (Chị) cho biết nội dung giữ gìn trật tự an toàn xã hội là gì?","opts":["Đấu tranh có hiệu quả với phản động ở trong nước.","Đấu tranh phòng chống tội phạm.","Đấu tranh chống gián điệp nước ngoài.","Đấu tranh với các đối tượng xâm phạm trật tự xã hội."],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G4_76","num":"76","q":"Anh (Chị) cho biết quan điểm của Đảng và nhà nước ta trong công tác bảo vệ an ninh quốc gia và giữ gìn trật tự an toàn xã hội?","opts":["Phát huy vai trò trách nhiệm của quần chúng nhân dân trong công tác bảo vệ an ninh quốc gia và giữ gìn trật tự an toàn xã hội.","Phát huy vai trò tác dụng của hội đồng nhân dân và ủy ban nhân dân trong công tác bảo vệ an ninh quốc gia và giữ gìn trật tự an toàn xã hội.","Phát huy sức mạnh tổng hợp của cả hệ thống chính trị đặt dưới sự lãnh đạo của Đảng, sự quản lý của nhà nước, nhân dân làm chủ, công an là lực lượng nòng cốt trong sự nghiệp bảo vệ an ninh quốc gia và giữ gìn trật tự an toàn xã hội.","Phát huy trách nhiệm của các cơ quan nhà nước, các tổ chức đoàn thể trong sự nghiệp bảo vệ an ninh quốc gia và giữ gìn trật tự an toàn xã hội."],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G4_77","num":"77","q":"Anh (Chị) cho biết đối tượng đấu tranh trong công tác giữ gìn trật tự an toàn xã hội là gì?","opts":["Các đối tượng xâm phạm trật tự xã hội.","Các đối tượng xâm phạm trật tự quản lý kinh tế và chức vụ.","Các đối tượng về ma túy.","Cả 3 phương án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G4_78","num":"78","q":"Lực lượng nòng cốt trong bảo vệ an ninh quốc gia và trật tự an toàn xã hội là lực lượng nào?","opts":["Bộ đội","Công an","Dân quân tự vệ","Cảnh sát biển"],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G4_79","num":"79","q":"Những khó khăn trong công tác bảo vệ an ninh quốc gia, giữ gìn trật tự an toàn xã hội là gì?","opts":["Những yếu kém trong công tác xây dựng Đảng, xây dựng hệ thống chính trị, các vấn đề kinh tế, xã hội bức xúc, mâu thuẫn trong nội bộ nhân dân.","Các thế lực thù địch đang dùng chiến lược \"Diễn biến hòa bình\", bạo loạn lật đổ chống phá cách mạng nước ta.","Hoạt động xâm hại độc lập, chủ quyền, toàn vẹn lãnh thổ nước ta vẫn sẽ tiếp diễn, đặc biệt trên Biển Đông.","Cả 3 phương án trên."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G4_80","num":"80","q":"Anh (Chị) cho biết trật tự an toàn xã hội là gì?","opts":["Trật tự, an toàn xã hội là trạng thái xã hội trong đó mọi người được sống bình yên trên các quy phạm pháp luật.","Là trạng thái bình yên, trong đó mọi người được bình yên theo các quy định của pháp luật.","Trật tự, an toàn xã hội là trạng thái xã hội bình yên, trong đó mọi người được sống bình yên trên cơ sở các quy phạm pháp luật.","Là trạng thái xã hội không bình yên, trong đó mọi người được sống trên cơ sở các quy định của pháp luật."],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G4_81","num":"81","q":"Anh (Chị) cho biết đấu tranh giữ gìn trật tự an toàn xã hội gồm những nội dung gì?","opts":["Chống tội phạm","Giữ gìn trật tự nơi công cộng","Bảo đảm trật tự an toàn giao thông","Cả 3 phương án trên"],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G4_82","num":"82","q":"Anh (Chị) cho biết quan điểm của Đảng và Nhà nước ta về đối tác?","opts":["Những ai chủ trương tôn trọng độc lập, chủ quyền, thiết lập và mở rộng quan hệ hữu nghị và hợp tác bình đẳng, cùng có lợi với Việt Nam.","Những ai tôn trọng độc lập, thiết lập và mở rộng quan hệ hữu nghị và hợp tác bình đẳng, cùng có lợi với Việt Nam.","Những ai chủ trương tôn trọng chủ quyền, thiết lập và mở rộng quan hệ hữu nghị và hợp tác bình đẳng với Việt Nam.","Những ai chủ trương thiết lập và mở rộng quan hệ hữu nghị và hợp tác bình đẳng, cùng có lợi với Việt Nam."],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G4_83","num":"83","q":"Anh (Chị) cho biết quan điểm của Đảng và Nhà nước ta về đối tượng?","opts":["Bất kể thế lực nào có âm mưu chống phá mục tiêu của nước ta trong sự nghiệp xây dựng và bảo vệ Tổ quốc.","Bất kể thế lực nào có âm mưu và hành động chống phá mục tiêu của nước ta trong sự nghiệp xây dựng và bảo vệ Tổ quốc.","Bất kể thế lực nào có hành động chống phá mục tiêu của nước ta trong sự nghiệp xây dựng và bảo vệ Tổ quốc.","Bất kể thế lực nào có âm mưu và hành động không phá mục tiêu của nước ta trong sự nghiệp xây dựng và bảo vệ Tổ quốc."],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G4_84","num":"84","q":"Anh (Chị) cho biết tệ nạn xã hội là gì?","opts":["Là hiện tượng xã hội bao gồm những hành vi đúng chuẩn mực xã hội, có tính phổ biến ảnh hưởng tốt về đạo đức và gây hậu quả không nghiêm trọng trong đời sống cộng đồng.","Là hiện tượng xã hội bao gồm những hành vi ít sai lệch chuẩn mực, có tính phổ biến chưa ảnh hưởng xấu về đạo đức và gây hậu quả nghiêm trọng trong đời sống cộng đồng.","Là hiện tượng xã hội bao gồm những hành vi sai lệch chuẩn mực xã hội, có tính phổ biến ảnh hưởng xấu về đạo đức và gây hậu quả nghiêm trọng trong đời sống cộng đồng.","Là hiện tượng xã hội những hành vi sai phạm chuẩn mực xã hội, có tính phổ biến ảnh hưởng xấu về đạo đức và gây hậu quả đặc biệt nghiêm trọng trong đời sống cộng đồng."],"ans":2,"note":"","lockOpts":false}]},{"title":"NHÓM 5: QUAN ĐIỂM CƠ BẢN CỦA CHỦ NGHĨA MÁC – LÊNIN, TƯ TƯỞNG HỒ CHÍ MINH VỀ CHIẾN TRANH, QUÂN ĐỘI VÀ BẢO VỆ TỔ QUỐC (CÂU 85 – 104)","questions":[{"uid":"P2_G5_85","num":"85","q":"Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin chiến tranh là gì?","opts":["Là hiện tượng chính trị xã hội có tính lịch sử.","Là cuộc đấu tranh vũ trang có tổ chức giữa các giai cấp, nhà nước.","Nhằm đạt mục đích chính trị nhất định.","Cả A, B, C đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G5_86","num":"86","q":"Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin nguyên nhân nào sinh ra chiến tranh?","opts":["Sự bùng nổ dân số.","Chế độ tư hữu về tư liệu sản xuất và đối kháng giai cấp.","Bản năng sinh vật của con người.","Do định mệnh của loài người."],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G5_87","num":"87","q":"Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin nguyên nhân nào sinh ra chiến tranh?","opts":["Sự bùng nổ dân số.","Do định mệnh của loài người.","Bản năng sinh vật của con người.","Sự xuất hiện và tồn tại của giai cấp và đối kháng giai cấp."],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G5_88","num":"88","q":"Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin có mấy nguồn gốc sinh ra chiến tranh?","opts":["2","3","4","5"],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G5_89","num":"89","q":"Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin bản chất của chiến tranh là gì?","opts":["Là bạo lực của giai cấp cầm quyền.","Là nhiệm vụ bảo vệ Tổ quốc.","Là lực lượng nòng cốt cho toàn dân đánh giặc.","Là sự tiếp tục của chính trị bằng những biện pháp khác (cụ thể là bằng bạo lực)."],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G5_90","num":"90","q":"Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin quân đội là gì?","opts":["Là công cụ bạo lực của giai cấp cầm quyền.","Là lực lượng duy nhất có nhiệm vụ bảo vệ Tổ quốc.","Là một tập đoàn người vũ trang, có tổ chức do nhà nước xây dựng.","Là lực lượng phòng thủ dân sự."],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G5_91","num":"91","q":"Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin nguồn gốc ra đời của quân đội?","opts":["Sự bùng nổ dân số.","Do xã hội có đối kháng giai cấp.","Chế độ tư hữu về tư liệu sản xuất và sự phân chia xã hội thành giai cấp đối kháng.","Do định mệnh của loài người."],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G5_92","num":"92","q":"Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin bản chất giai cấp của quân đội?","opts":["Là công cụ bạo lực vũ trang của một giai cấp, nhà nước nhất định.","Là lực lượng duy nhất có nhiệm vụ bảo vệ Tổ quốc.","Là lực lượng nòng cốt cho toàn dân đánh giặc.","Là lực lượng phòng thủ dân sự."],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G5_93","num":"93","q":"Anh (Chị) cho biết Hồ Chí Minh đã khái quát bản chất của chủ nghĩa đế quốc bằng hình ảnh gì?","opts":["Con bạch tuộc hút máu.","Con voi biết hút máu.","Con đỉa biết hút máu.","Con đỉa hai vòi."],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G5_94","num":"94","q":"Anh (Chị) cho biết Hồ Chí Minh đã xác định tính chất xã hội của chiến tranh?","opts":["Chiến tranh chống xâm lược là chính nghĩa, chiến tranh xâm lược là phi nghĩa.","Chiến tranh chống bạo lực cách mạng.","Chiến tranh chống bạo lực phản cách mạng.","Là chiến tranh toàn dân, lực lượng vũ trang là nòng cốt."],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G5_95","num":"95","q":"Anh (Chị) cho biết tư tưởng Hồ Chí Minh về chiến tranh giải phóng dân tộc của nhân dân ta là?","opts":["Chiến tranh chống xâm lược là chính nghĩa.","Chiến tranh nhân dân dưới sự lãnh đạo của Đảng Cộng sản Việt Nam.","Cuộc chiến tranh chống bạo lực phản cách mạng.","Cuộc chiến tranh toàn dân, lực lượng vũ trang là nòng cốt."],"ans":1,"note":"","lockOpts":false},{"uid":"P2_G5_96","num":"96","q":"Anh (Chị) cho biết tư tưởng Hồ Chí Minh về quá trình xây dựng, chiến đấu và trưởng thành của Quân đội ta luôn luôn gắn liền với?","opts":["Chiến tranh chống xâm lược, dưới sự lãnh đạo của Đảng Cộng sản Việt Nam.","Chiến tranh nhân dân dưới sự lãnh đạo của Đảng Cộng sản Việt Nam.","Phong trào cách mạng của quần chúng, với các cuộc chiến tranh giải phóng dân tộc, bảo vệ Tổ quốc XHCN.","Cuộc chiến tranh nhân dân, toàn dân toàn diện."],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G5_97","num":"97","q":"Anh (Chị) cho biết tư tưởng Hồ Chí Minh về bản chất của Quân đội nhân dân Việt Nam?","opts":["Quân đội nhân dân Việt Nam mang bản chất của các tầng lớp nhân dân Việt Nam.","Quân đội nhân dân Việt Nam mang bản chất của nhân dân lao động Việt Nam.","Quân đội nhân dân Việt Nam mang bản chất của đội ngũ trí thức Việt Nam.","Quân đội nhân dân Việt Nam mang bản chất của giai cấp công nhân Việt Nam."],"ans":3,"note":"","lockOpts":false},{"uid":"P2_G5_98","num":"98","q":"Anh (Chị) cho biết theo quan điểm của Chủ nghĩa Mác - Lênin về bảo vệ Tổ quốc XHCN?","opts":["Bảo vệ Tổ quốc XHCN là một tất yếu khách quan.","Bảo vệ Tổ quốc XHCN là nghĩa vụ, trách nhiệm của toàn dân tộc, toàn thể giai cấp công nhân và nhân dân lao động.","Bảo vệ Tổ quốc XHCN phải thường xuyên tăng cường tiềm lực quốc phòng gắn với phát triển kinh tế, xã hội.","Cả ý A, B, C đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G5_99","num":"99","q":"Anh (Chị) cho biết tư tưởng Hồ Chí Minh về bảo vệ Tổ quốc XHCN?","opts":["Bảo vệ Tổ quốc là tất yếu khách quan. Mục tiêu bảo vệ Tổ quốc là độc lập dân tộc và CNXH, là nghĩa vụ và trách nhiệm của mọi công dân.","Sức mạnh bảo vệ Tổ quốc là sức mạnh tổng hợp của cả dân tộc, cả nước, kết hợp với sức mạnh thời đại.","Đảng Cộng sản Việt Nam lãnh đạo sự nghiệp bảo vệ Tổ quốc Việt Nam XHCN.","Cả ý A, B, C đều đúng."],"ans":3,"note":"","lockOpts":true},{"uid":"P2_G5_100","num":"100","q":"Anh (Chị) cho biết sinh viên có mấy trách nhiệm trong học tập và sau khi hoàn thành khóa học giáo dục QP, AN?","opts":["3","5","6","7"],"ans":2,"note":"","lockOpts":false},{"uid":"P2_G5_101","num":"101","q":"Anh (Chị) chọn câu trả lời sai: Tư tưởng Hồ Chí Minh về bảo vệ Tổ quốc XHCN?","opts":["Bảo vệ Tổ quốc là tất yếu khách quan.","Mục tiêu là bảo vệ độc lập dân tộc và CNXH.","Bảo vệ Tổ quốc là trách nhiệm của quân đội và công an.","Sức mạnh bảo vệ Tổ quốc là sức mạnh tổng hợp của cả dân tộc, cả nước, kết hợp với sức mạnh thời đại."],"ans":2,"note":"","lockOpts":true},{"uid":"P2_G5_102","num":"102","q":"Anh (Chị) cho biết tư tưởng Hồ Chí Minh về mục tiêu bảo vệ Tổ quốc là của ai?","opts":["Là nghĩa vụ và trách nhiệm của mọi công dân.","Là của Quân đội nhân dân và Công an nhân dân.","Là của lực lượng vũ trang nhân dân.","Là của dân quân tự vệ và dự bị động viên trên cả nước."],"ans":0,"note":"","lockOpts":false},{"uid":"P2_G5_103","num":"103","q":"Anh (Chị) cho biết câu nói \"Các vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước\" là của ai, nói vào thời gian nào?","opts":["Của Chủ tịch Hồ Chí Minh, nói vào ngày 19/12/1947.","Của Chủ tịch Tôn Đức Thắng, nói vào ngày 19/12/1946.","Của Chủ tịch Hồ Chí Minh, nói vào ngày 19/12/1946.","Của Chủ tịch Tôn Đức Thắng, nói vào ngày 19/12/1947."],"ans":2,"note":"[Lưu ý: Giữ nguyên theo đề gốc; mốc lịch sử thực tế là ngày 19/9/1954]","lockOpts":false},{"uid":"P2_G5_104","num":"104","q":"Anh (Chị) cho biết vai trò lãnh đạo trong bảo vệ Tổ quốc xã hội chủ nghĩa thuộc về tổ chức nào?","opts":["Các đoàn thể, các tổ chức chính trị xã hội","Quần chúng nhân dân","Đảng Cộng sản Việt Nam","Hệ thống chính trị"],"ans":2,"note":"","lockOpts":false}]}]}]</script>
+  <script>
+    const QUIZ_DATA = JSON.parse(document.getElementById('quizDataScript').textContent);
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEY = 'gdqpan_hp1_progress_v1';
+
+    // Flatten all questions with metadata
+    const ALL_QUESTIONS = [];
+    const ALL_GROUPS = [];
+    QUIZ_DATA.forEach((part, pIdx) => {
+      part.groups.forEach((grp, gIdx) => {
+        const gKey = `${part.id}_g${gIdx}`;
+        ALL_GROUPS.push({ key: gKey, partId: part.id, partName: part.name, title: grp.title, count: grp.questions.length });
+        grp.questions.forEach(q => {
+          ALL_QUESTIONS.push({
+            ...q,
+            partId: part.id,
+            partName: part.shortName,
+            groupKey: gKey,
+            groupTitle: grp.title
+          });
+        });
+      });
+    });
+
+    // Persistent progress
+    let progress = loadProgress();
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            mastered: new Set(parsed.mastered || []),
+            wrong: new Set(parsed.wrong || []),
+            flagged: new Set(parsed.flagged || []),
+            theme: parsed.theme || 'light'
+          };
+        }
+      } catch (e) {}
+      return { mastered: new Set(), wrong: new Set(), flagged: new Set(), theme: 'light' };
+    }
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mastered: Array.from(progress.mastered),
+          wrong: Array.from(progress.wrong),
+          flagged: Array.from(progress.flagged),
+          theme: progress.theme
+        }));
+      } catch (e) {}
+      updateHomeStats();
+    }
+
+    // State
+    let selectedGroups = new Set(ALL_GROUPS.map(g => g.key));
+    let bankShowAnswers = true;
+    let session = null;
+    let timerInterval = null;
+
+    // Theme
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', progress.theme);
+      document.getElementById('themeBtn').textContent = progress.theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+    }
+    function toggleTheme() {
+      progress.theme = progress.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveProgress();
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    async function copyToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(successMsg || 'Đã sao chép vào bộ nhớ tạm!');
+      } catch (err) {
+        const preview = document.getElementById('exportPreview');
+        if (preview) {
+          preview.value = text;
+          preview.select();
+        }
+        showToast('Không thể copy tự động — hãy bấm Ctrl+C trong ô văn bản.');
+      }
+    }
+
+    // Home UI setup
+    function renderTopicSelectors() {
+      const grid = document.getElementById('topicSelectorGrid');
+      grid.innerHTML = '';
+      QUIZ_DATA.forEach(part => {
+        const box = document.createElement('div');
+        const partGroups = ALL_GROUPS.filter(g => g.partId === part.id);
+        const totalInPart = partGroups.reduce((s, g) => s + g.count, 0);
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:var(--primary);">${escapeHtml(part.name)}</strong>
+            <span class="badge">${totalInPart} câu</span>
+          </div>
+          <div class="topic-list">
+            ${partGroups.map(g => `
+              <div class="topic-item">
+                <label>
+                  <input type="checkbox" class="grp-chk" value="${g.key}" ${selectedGroups.has(g.key) ? 'checked' : ''} onchange="onGroupToggle('${g.key}', this.checked)" />
+                  <span>${escapeHtml(g.title)}</span>
+                </label>
+                <span class="badge">${g.count}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        grid.appendChild(box);
+      });
+      updateSelectedCount();
+    }
+
+    function onGroupToggle(key, checked) {
+      if (checked) selectedGroups.add(key);
+      else selectedGroups.delete(key);
+      updateSelectedCount();
+    }
+
+    function selectPreset(type) {
+      selectedGroups.clear();
+      if (type === 'all') ALL_GROUPS.forEach(g => selectedGroups.add(g.key));
+      else if (type === 'part1') ALL_GROUPS.filter(g => g.partId === 'part1').forEach(g => selectedGroups.add(g.key));
+      else if (type === 'part2') ALL_GROUPS.filter(g => g.partId === 'part2').forEach(g => selectedGroups.add(g.key));
+      renderTopicSelectors();
+    }
+
+    function updateSelectedCount() {
+      const cnt = ALL_QUESTIONS.filter(q => selectedGroups.has(q.groupKey)).length;
+      document.getElementById('selectedCountLabel').textContent = cnt;
+    }
+
+    function updateHomeStats() {
+      document.getElementById('statTotal').textContent = ALL_QUESTIONS.length;
+      document.getElementById('statMastered').textContent = progress.mastered.size;
+      document.getElementById('statWrong').textContent = progress.wrong.size;
+      document.getElementById('statFlagged').textContent = progress.flagged.size;
+      document.getElementById('btnRetryWrong').textContent = `🔁 Ôn lại câu làm sai (${progress.wrong.size})`;
+      document.getElementById('btnRetryWrong').disabled = progress.wrong.size === 0;
+      document.getElementById('btnRetryFlagged').textContent = `★ Ôn câu đã đánh dấu (${progress.flagged.size})`;
+      document.getElementById('btnRetryFlagged').disabled = progress.flagged.size === 0;
+    }
+
+    function switchHomeTab(tabName) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+      document.getElementById('tabSetup').classList.toggle('hidden', tabName !== 'setup');
+      document.getElementById('tabBank').classList.toggle('hidden', tabName !== 'bank');
+      document.getElementById('tabExport').classList.toggle('hidden', tabName !== 'export');
+      if (tabName === 'bank') renderBank();
+    }
+
+    function populateBankFilter() {
+      const sel = document.getElementById('bankFilterPart');
+      sel.innerHTML = `<option value="all">Tất cả (226 câu)</option>
+        <option value="part1">Toàn bộ Phần 1 (122 câu)</option>
+        <option value="part2">Toàn bộ Phần 2 (104 câu)</option>
+        <option value="wrong">Chỉ các câu từng làm sai</option>
+        <option value="flagged">Chỉ các câu đã đánh dấu ★</option>
+        <optgroup label="Theo chuyên đề / nhóm">
+          ${ALL_GROUPS.map(g => `<option value="${g.key}">${escapeHtml(g.title)} (${g.count})</option>`).join('')}
+        </optgroup>`;
+    }
+
+    function getFilteredBankQuestions() {
+      const kw = (document.getElementById('bankSearch').value || '').trim().toLowerCase();
+      const flt = document.getElementById('bankFilterPart').value;
+      return ALL_QUESTIONS.filter(q => {
+        if (flt === 'part1' && q.partId !== 'part1') return false;
+        if (flt === 'part2' && q.partId !== 'part2') return false;
+        if (flt === 'wrong' && !progress.wrong.has(q.uid)) return false;
+        if (flt === 'flagged' && !progress.flagged.has(q.uid)) return false;
+        if (flt !== 'all' && flt !== 'part1' && flt !== 'part2' && flt !== 'wrong' && flt !== 'flagged' && q.groupKey !== flt) return false;
+        if (kw) {
+          const hay = (q.q + ' ' + q.opts.join(' ') + ' ' + q.groupTitle + ' ' + q.num).toLowerCase();
+          return hay.includes(kw);
+        }
+        return true;
+      });
+    }
+
+    function renderBank() {
+      const list = getFilteredBankQuestions();
+      document.getElementById('bankCountInfo').textContent = `Đang hiển thị ${list.length} / ${ALL_QUESTIONS.length} câu hỏi.`;
+      const wrap = document.getElementById('bankList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card muted" style="text-align:center;">Không tìm thấy câu hỏi phù hợp.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map((q, i) => `
+        <div class="bank-item">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="q-topic-tag">${escapeHtml(q.partName)} • ${escapeHtml(q.groupTitle)}</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm" onclick="copySingleByUid('${q.uid}')">📋 Copy</button>
+              <button class="btn btn-sm" onclick="toggleFlagUid('${q.uid}', true)">${progress.flagged.has(q.uid) ? '★ Đã đánh dấu' : '☆ Đánh dấu'}</button>
+            </div>
+          </div>
+          <div style="font-weight:700; font-size:15.5px;">Câu ${escapeHtml(q.num)}: ${escapeHtml(q.q)}</div>
+          <ul class="bank-opts">
+            ${q.opts.map((o, idx) => `
+              <li class="bank-opt ${bankShowAnswers && idx === q.ans ? 'is-ans' : ''}">
+                <strong>${LETTERS[idx]}.</strong> ${escapeHtml(o)}
+              </li>
+            `).join('')}
+          </ul>
+          ${bankShowAnswers && q.note ? `<div class="note-box" style="margin-top:8px;">${escapeHtml(q.note)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function toggleBankAnswers() {
+      bankShowAnswers = !bankShowAnswers;
+      document.getElementById('btnToggleBankAns').textContent = bankShowAnswers ? '👁️ Đang hiện đáp án' : '🙈 Đang ẩn đáp án';
+      renderBank();
+    }
+
+    function formatQuestionPlain(q, includeAns = true) {
+      let out = `Câu ${q.num}: ${q.q}\n`;
+      q.opts.forEach((o, i) => { out += `${LETTERS[i]}. ${o}\n`; });
+      if (includeAns) {
+        out += `=> Đáp án đúng: ${LETTERS[q.ans]}. ${q.opts[q.ans]}`;
+        if (q.note) out += ` ${q.note}`;
+        out += '\n';
+      }
+      return out;
+    }
+
+    function copySingleByUid(uid) {
+      const q = ALL_QUESTIONS.find(x => x.uid === uid);
+      if (q) copyToClipboard(formatQuestionPlain(q, bankShowAnswers), `Đã sao chép Câu ${q.num}!`);
+    }
+
+    function copyFilteredBank() {
+      const list = getFilteredBankQuestions();
+      if (!list.length) return showToast('Không có câu hỏi nào để sao chép.');
+      const txt = list.map(q => formatQuestionPlain(q, bankShowAnswers)).join('\n');
+      copyToClipboard(txt, `Đã sao chép ${list.length} câu hỏi!`);
+    }
+
+    function toggleFlagUid(uid, rerenderBank = false) {
+      if (progress.flagged.has(uid)) progress.flagged.delete(uid);
+      else progress.flagged.add(uid);
+      saveProgress();
+      if (rerenderBank) renderBank();
+    }
+
+    // Quiz Engine
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareQuizItems(rawList, shuffleQ, shuffleOpt) {
+      const ordered = shuffleQ ? shuffle(rawList) : rawList.slice();
+      return ordered.map(q => {
+        let optOrder = [0, 1, 2, 3];
+        if (shuffleOpt && !q.lockOpts) {
+          optOrder = shuffle(optOrder);
+        }
+        return {
+          ...q,
+          displayOpts: optOrder.map(idx => q.opts[idx]),
+          displayAns: optOrder.indexOf(q.ans),
+          userChoice: null
+        };
+      });
+    }
+
+    function startQuizFromSelection() {
+      const pool = ALL_QUESTIONS.filter(q => selectedGroups.has(q.groupKey));
+      if (!pool.length) {
+        showToast('Vui lòng chọn ít nhất 1 chuyên đề / nhóm câu hỏi!');
+        return;
+      }
+      const mode = document.getElementById('modeSelect').value;
+      const countVal = document.getElementById('countSelect').value;
+      const minutes = parseInt(document.getElementById('timeSelect').value, 10) || 0;
+      const shuffleQ = document.getElementById('chkShuffleQ').checked;
+      const shuffleOpt = document.getElementById('chkShuffleOpt').checked;
+
+      let items = prepareQuizItems(pool, shuffleQ || countVal !== 'all', shuffleOpt);
+      if (countVal !== 'all') {
+        const n = Math.min(parseInt(countVal, 10), items.length);
+        items = items.slice(0, n);
+      }
+      launchSession({
+        title: mode === 'exam' ? 'Thi thử trắc nghiệm' : 'Ôn tập trắc nghiệm',
+        mode,
+        items,
+        timeLimitSec: mode === 'exam' ? minutes * 60 : 0
+      });
+    }
+
+    function startSpecialQuiz(kind) {
+      const set = kind === 'wrong' ? progress.wrong : progress.flagged;
+      const pool = ALL_QUESTIONS.filter(q => set.has(q.uid));
+      if (!pool.length) return showToast('Danh sách đang trống!');
+      const shuffleOpt = document.getElementById('chkShuffleOpt').checked;
+      launchSession({
+        title: kind === 'wrong' ? 'Ôn lại các câu làm sai' : 'Ôn các câu đã đánh dấu ★',
+        mode: 'practice',
+        items: prepareQuizItems(pool, true, shuffleOpt),
+        timeLimitSec: 0
+      });
+    }
+
+    function launchSession(cfg) {
+      clearInterval(timerInterval);
+      session = {
+        ...cfg,
+        idx: 0,
+        submitted: false,
+        startedAt: Date.now(),
+        remainingSec: cfg.timeLimitSec
+      };
+      document.getElementById('viewHome').classList.add('hidden');
+      document.getElementById('viewResult').classList.add('hidden');
+      document.getElementById('viewQuiz').classList.remove('hidden');
+      document.getElementById('quizTitleLabel').textContent = session.title;
+
+      const timerEl = document.getElementById('timerPill');
+      if (session.timeLimitSec > 0) {
+        timerEl.classList.remove('hidden', 'low');
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          session.remainingSec--;
+          updateTimerUI();
+          if (session.remainingSec <= 0) {
+            clearInterval(timerInterval);
+            showToast('Hết giờ làm bài! Hệ thống tự động nộp bài.');
+            finishQuiz();
+          }
+        }, 1000);
+      } else {
+        timerEl.classList.add('hidden');
+      }
+      renderQuestion();
+      renderNavGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('timerPill');
+      const s = Math.max(0, session.remainingSec);
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      el.textContent = `⏱️ ${mm}:${ss}`;
+      el.classList.toggle('low', s <= 120);
+    }
+
+    function renderQuestion() {
+      const item = session.items[session.idx];
+      document.getElementById('quizProgressLabel').textContent = `Câu ${session.idx + 1} / ${session.items.length}`;
+      document.getElementById('qTopicTag').textContent = `${item.partName} • ${item.groupTitle}`;
+      document.getElementById('qOrigNum').textContent = `Câu gốc #${item.num}`;
+      document.getElementById('qText').textContent = `Câu ${session.idx + 1}: ${item.q}`;
+
+      const flagged = progress.flagged.has(item.uid);
+      document.getElementById('flagBtn').textContent = flagged ? '★ Đã đánh dấu' : '☆ Đánh dấu';
+
+      const reveal = (session.mode === 'practice' && item.userChoice !== null) || session.submitted;
+      const optWrap = document.getElementById('optionsList');
+      optWrap.innerHTML = '';
+
+      item.displayOpts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        if (reveal) {
+          if (i === item.displayAns) btn.classList.add('correct');
+          else if (i === item.userChoice) btn.classList.add('wrong');
+          btn.disabled = true;
+        } else if (i === item.userChoice) {
+          btn.classList.add('selected');
+        }
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${escapeHtml(optText)}</span>`;
+        btn.onclick = () => selectOption(i);
+        optWrap.appendChild(btn);
+      });
+
+      const noteBox = document.getElementById('qNoteBox');
+      if (reveal && item.note) {
+        noteBox.textContent = item.note;
+        noteBox.classList.remove('hidden');
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnPrev').disabled = session.idx === 0;
+      document.getElementById('btnNext').textContent = session.idx === session.items.length - 1 ? 'Nộp bài ✅' : 'Câu tiếp →';
+    }
+
+    function selectOption(optIdx) {
+      if (!session || session.submitted) return;
+      const item = session.items[session.idx];
+      if (session.mode === 'practice' && item.userChoice !== null) return;
+      item.userChoice = optIdx;
+
+      if (session.mode === 'practice') {
+        if (optIdx === item.displayAns) {
+          progress.mastered.add(item.uid);
+          progress.wrong.delete(item.uid);
+        } else {
+          progress.wrong.add(item.uid);
+        }
+        saveProgress();
+      }
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function stepQuestion(delta) {
+      if (!session) return;
+      if (delta > 0 && session.idx === session.items.length - 1) {
+        submitQuiz();
+        return;
+      }
+      const next = session.idx + delta;
+      if (next >= 0 && next < session.items.length) {
+        session.idx = next;
+        renderQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function jumpTo(i) {
+      session.idx = i;
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const answered = session.items.filter(x => x.userChoice !== null).length;
+      document.getElementById('answeredCountBadge').textContent = `${answered}/${session.items.length}`;
+      const grid = document.getElementById('navGrid');
+      grid.innerHTML = session.items.map((item, i) => {
+        const cls = ['nav-dot'];
+        if (i === session.idx) cls.push('current');
+        if (progress.flagged.has(item.uid)) cls.push('flagged');
+        if (item.userChoice !== null) {
+          if (session.mode === 'practice' || session.submitted) {
+            cls.push(item.userChoice === item.displayAns ? 'correct' : 'wrong');
+          } else {
+            cls.push('answered');
+          }
+        }
+        return `<button class="${cls.join(' ')}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function toggleFlagCurrent() {
+      if (!session) return;
+      const uid = session.items[session.idx].uid;
+      toggleFlagUid(uid, false);
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function copyCurrentQuestion() {
+      if (!session) return;
+      const item = session.items[session.idx];
+      const reveal = (session.mode === 'practice' && item.userChoice !== null) || session.submitted;
+      let txt = `Câu ${item.num}: ${item.q}\n`;
+      item.displayOpts.forEach((o, i) => { txt += `${LETTERS[i]}. ${o}\n`; });
+      if (reveal) {
+        txt += `=> Đáp án đúng: ${LETTERS[item.displayAns]}. ${item.displayOpts[item.displayAns]}`;
+        if (item.note) txt += ` ${item.note}`;
+      }
+      copyToClipboard(txt, 'Đã sao chép câu hỏi hiện tại!');
+    }
+
+    function submitQuiz() {
+      if (!session) return;
+      const unanswered = session.items.filter(x => x.userChoice === null).length;
+      if (unanswered > 0) {
+        if (!confirm(`Bạn còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài chứ?`)) return;
+      }
+      finishQuiz();
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      session.submitted = true;
+      let correctCount = 0;
+      session.items.forEach(item => {
+        if (item.userChoice === item.displayAns) {
+          correctCount++;
+          progress.mastered.add(item.uid);
+          progress.wrong.delete(item.uid);
+        } else {
+          progress.wrong.add(item.uid);
+        }
+      });
+      saveProgress();
+
+      const total = session.items.length;
+      const score10 = total ? ((correctCount / total) * 10).toFixed(2) : '0.00';
+      const elapsedSec = Math.round((Date.now() - session.startedAt) / 1000);
+      const em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+
+      document.getElementById('resScore10').textContent = score10;
+      document.getElementById('resHeading').textContent =
+        score10 >= 8 ? 'Xuất sắc! Rất chắc kiến thức!' :
+        score10 >= 5 ? 'Đạt yêu cầu! Tiếp tục ôn các câu sai nhé.' :
+        'Cần ôn tập thêm!';
+      document.getElementById('resDetail').textContent =
+        `Đúng ${correctCount} / ${total} câu (${Math.round(correctCount * 100 / total)}%) • Thời gian làm: ${em} phút ${es} giây`;
+
+      const wrongCount = total - correctCount;
+      document.getElementById('btnRetrySessionWrong').disabled = wrongCount === 0;
+      document.getElementById('btnRetrySessionWrong').textContent = `🔁 Làm lại ${wrongCount} câu sai trong bài này`;
+
+      document.getElementById('viewQuiz').classList.add('hidden');
+      document.getElementById('viewResult').classList.remove('hidden');
+      renderReview('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReview(filter) {
+      ['All', 'Wrong', 'Correct'].forEach(name => {
+        const btn = document.getElementById('revFilter' + name);
+        btn.classList.toggle('btn-primary', name.toLowerCase() === filter);
+      });
+      const list = session.items.filter(item => {
+        const ok = item.userChoice === item.displayAns;
+        if (filter === 'wrong') return !ok;
+        if (filter === 'correct') return ok;
+        return true;
+      });
+      const wrap = document.getElementById('reviewList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="muted" style="text-align:center; padding:16px;">Không có câu hỏi nào trong mục này.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(item => {
+        const idx = session.items.indexOf(item) + 1;
+        const ok = item.userChoice === item.displayAns;
+        return `
+          <div class="bank-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+              <span class="q-topic-tag">${escapeHtml(item.partName)} • ${escapeHtml(item.groupTitle)}</span>
+              <span class="badge ${ok ? 'badge-success' : 'badge-danger'}">
+                ${ok ? '✓ Đúng' : (item.userChoice === null ? '— Chưa làm' : '✕ Sai')}
+              </span>
+            </div>
+            <div style="font-weight:700; margin-bottom:8px;">Câu ${idx} (Gốc #${escapeHtml(item.num)}): ${escapeHtml(item.q)}</div>
+            <ul class="bank-opts">
+              ${item.displayOpts.map((o, oi) => {
+                let style = '';
+                if (oi === item.displayAns) style = 'background:var(--success-bg); border:1px solid var(--success-border); color:var(--success); font-weight:700;';
+                else if (oi === item.userChoice) style = 'background:var(--danger-bg); border:1px solid var(--danger-border); color:var(--danger); font-weight:700;';
+                return `<li class="bank-opt" style="${style}"><strong>${LETTERS[oi]}.</strong> ${escapeHtml(o)}</li>`;
+              }).join('')}
+            </ul>
+            ${item.note ? `<div class="note-box" style="margin-top:8px;">${escapeHtml(item.note)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retryWrongFromCurrent() {
+      const wrongs = session.items.filter(x => x.userChoice !== x.displayAns);
+      if (!wrongs.length) return;
+      const raw = wrongs.map(w => ALL_QUESTIONS.find(q => q.uid === w.uid)).filter(Boolean);
+      launchSession({
+        title: `Làm lại ${raw.length} câu sai`,
+        mode: 'practice',
+        items: prepareQuizItems(raw, true, true),
+        timeLimitSec: 0
+      });
+    }
+
+    function copySessionWrong() {
+      const wrongs = session.items.filter(x => x.userChoice !== x.displayAns);
+      if (!wrongs.length) return showToast('Bạn không làm sai câu nào!');
+      const txt = wrongs.map(item => {
+        let s = `Câu ${item.num}: ${item.q}\n`;
+        item.displayOpts.forEach((o, i) => { s += `${LETTERS[i]}. ${o}\n`; });
+        s += `=> Đáp án đúng: ${LETTERS[item.displayAns]}. ${item.displayOpts[item.displayAns]}\n`;
+        return s;
+      }).join('\n');
+      copyToClipboard(txt, `Đã sao chép ${wrongs.length} câu làm sai!`);
+    }
+
+    function confirmExitQuiz() {
+      if (session && !session.submitted) {
+        if (!confirm('Thoát ra trang chủ sẽ hủy phiên làm bài hiện tại. Bạn có chắc không?')) return;
+      }
+      goHome();
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      session = null;
+      document.getElementById('viewQuiz').classList.add('hidden');
+      document.getElementById('viewResult').classList.add('hidden');
+      document.getElementById('viewHome').classList.remove('hidden');
+      updateHomeStats();
+    }
+
+    function resetProgress() {
+      if (!confirm('Xóa toàn bộ thống kê câu đúng, câu sai và câu đã đánh dấu?')) return;
+      progress.mastered.clear();
+      progress.wrong.clear();
+      progress.flagged.clear();
+      saveProgress();
+      showToast('Đã đặt lại lịch sử học tập!');
+    }
+
+    // Export & Copy whole web
+    function getFullHtmlSource() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.removeAttribute('data-theme');
+      const showIds = ['viewHome', 'tabSetup'];
+      const hideIds = ['viewQuiz', 'viewResult', 'tabBank', 'tabExport', 'timerPill', 'qNoteBox'];
+      const clearIds = ['topicSelectorGrid', 'bankList', 'reviewList', 'navGrid', 'optionsList', 'bankFilterPart'];
+      showIds.forEach(id => { const el = clone.querySelector('#' + id); if (el) el.classList.remove('hidden'); });
+      hideIds.forEach(id => { const el = clone.querySelector('#' + id); if (el) el.classList.add('hidden'); });
+      clearIds.forEach(id => { const el = clone.querySelector('#' + id); if (el) el.innerHTML = ''; });
+      const ep = clone.querySelector('#exportPreview');
+      if (ep) ep.textContent = '';
+      const toast = clone.querySelector('#toast');
+      if (toast) { toast.classList.remove('show'); toast.textContent = ''; }
+      clone.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'setup'));
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+    function copyWholeWebCode() {
+      const src = getFullHtmlSource();
+      const box = document.getElementById('exportPreview');
+      if (box) box.value = src.slice(0, 6000) + '\n\n... [Đã sao chép trọn bộ ' + src.length.toLocaleString() + ' ký tự vào bộ nhớ tạm]';
+      copyToClipboard(src, 'Đã sao chép toàn bộ mã nguồn HTML trang web!');
+    }
+    function downloadSelfHtml() {
+      const blob = new Blob([getFullHtmlSource()], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'TracNghiem_GDQPAN_HocPhan1.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đang tải file HTML...');
+    }
+    function copyAllText(mode) {
+      const includeAns = mode === 'withAns';
+      const chunks = [];
+      QUIZ_DATA.forEach(part => {
+        chunks.push(`====================\n${part.name.toUpperCase()}\n====================\n`);
+        part.groups.forEach(g => {
+          chunks.push(`--- ${g.title} ---\n`);
+          g.questions.forEach(q => chunks.push(formatQuestionPlain(q, includeAns)));
+        });
+      });
+      const txt = chunks.join('\n');
+      document.getElementById('exportPreview').value = txt.slice(0, 8000) + '\n...';
+      copyToClipboard(txt, includeAns ? 'Đã sao chép toàn bộ 226 câu (kèm đáp án)!' : 'Đã sao chép toàn bộ 226 câu (chỉ đề)!');
+    }
+    function copyJsonData() {
+      const txt = JSON.stringify(QUIZ_DATA, null, 2);
+      document.getElementById('exportPreview').value = txt.slice(0, 8000) + '\n...';
+      copyToClipboard(txt, 'Đã sao chép dữ liệu JSON 226 câu!');
+    }
+
+    // Keyboard shortcuts during quiz
+    document.addEventListener('keydown', e => {
+      if (!session || session.submitted) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === '1' || k === 'a') selectOption(0);
+      else if (k === '2' || k === 'b') selectOption(1);
+      else if (k === '3' || k === 'c') selectOption(2);
+      else if (k === '4' || k === 'd') selectOption(3);
+      else if (e.key === 'ArrowRight') stepQuestion(1);
+      else if (e.key === 'ArrowLeft') stepQuestion(-1);
+      else if (k === 'f') toggleFlagCurrent();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Init
+    applyTheme();
+    renderTopicSelectors();
+    populateBankFilter();
+    updateHomeStats();
+  </script>
+</body>
+</html>
